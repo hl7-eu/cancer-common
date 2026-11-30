@@ -11,7 +11,7 @@ This conceptual backbone is refined through the [Logical Model](logicalmodels.ht
 
 ### Overview
 
-At a high level, the European Cancer Common Conceptual Model represents how a **Cancer Patient** is affected by one or more **Cancer Conditions**, how each condition is characterised at diagnosis, staged, treated, evaluated, and how it evolves over time.
+At a high level, the European Cancer Common Conceptual Model represents the **cancer journey** of a **Cancer Patient** who may be affected by one or more **Cancer Conditions** over time. The model is organised around each individual **Cancer Condition**, which is characterised at diagnosis, staged, treated, evaluated, and followed as it evolves over time.
 
 The model captures the core structure of a typical cancer journey, including:
 *	the patient as the subject of care;
@@ -42,7 +42,7 @@ This overview introduces the main building blocks of the model before presenting
 
 #### CancerPatient
 
-The **CancerPatient** represents the subject of care.
+The **CancerPatient** represents the subject of care. Cancer-related information in the model is organised around the individual **CancerConditions** affecting the patient.
 
 A patient may be affected by **one or more cancer conditions** over time, potentially at different points in their life.
 
