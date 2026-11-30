@@ -1,15 +1,3 @@
-<div style="overflow-x:auto; text-align:center;">
-  <p></p>
-  <figure>
-      {% include CancerJourneyTimeline.svg %}
-      <figcaption>
-          <strong>Overview of the Cancer Patient Journey timeline</strong>
-      </figcaption>
-  </figure>
-  <p></p>
-</div>
-
-
 This page illustrates how the entities and relationships defined in the conceptual model are instantiated and evolve over time along the cancer journey.
 
 The purpose of this page is to show how the cancer journey is represented through the creation of multiple progression records of core concepts at different moments in time, and how these records are linked to each other to support a faithful reconstruction of the patient’s cancer history. The focus is therefore on temporal evolution and traceability, rather than on exhaustively describing all possible data elements.
@@ -21,6 +9,17 @@ The clinical context and sequencing of events underpinning this data evolution a
 To correctly interpret the content of this page, readers should therefore be familiar with the pages describing the [Conceptual Model](conceptualmodel.html) and the [Cancer Patient Journey](journey.html), which define the concepts and the narrative framework within which data evolve.
 
 The following sections show how entities and relationships are instantiated at selected key moments of the cancer journey, using schematic representations based on the conceptual model to highlight temporal consistency and traceability.
+
+<div style="overflow-x:auto; text-align:center;">
+  <p></p>
+  <figure>
+      {% include CancerJourneyTimeline.svg %}
+      <figcaption>
+          <strong>Overview of the Cancer Patient Journey timeline</strong>
+      </figcaption>
+  </figure>
+  <p></p>
+</div>
 
 ### Diagnosis + First Treatment (Date 0 - 3)
 

@@ -33,8 +33,8 @@ Characteristics: #can-be-target
 * type ^definition = "It indicates whether the stage instance is of type Clinical or Pathological."
 * type ^comment = "It indicates whether the stage instance is of type Clinical or Pathological. Choice: Clinical | Pathological"
 * evidenceReference 0..* Base "EvidenceReference"
-* evidenceReference ^definition = "Reference(s) to evidence used to define the stage: surgery in case of a Clinical stage, or imaging in case of a Pathological stage."
-* evidenceReference ^comment = "It shall be present. The reference shall be to one or more surgeries in case the stage is Clinical, or to one or more imaging procedures in case the stage is Pathological."
+* evidenceReference ^definition = "Reference(s) to evidence used to define the stage: imaging in case of a Clinical stage, or surgery in case of a Pathological stage."
+* evidenceReference ^comment = "It shall be present. The reference shall be to one or more imaging procedures in case the stage is Clinical, or to one surgery in case the stage is Pathological."
 * evidenceReference only Base or Surgery or Imaging
 
 Invariant: cs-ev-e1
