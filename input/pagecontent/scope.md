@@ -13,8 +13,10 @@ By defining consistent concepts, relationships, and longitudinal structures, the
 This Implementation Guide provides:
 - The description of the European Cancer Common Conceptual Model, a high-level, platform-independent model that defines a broad and simplified view of the cancer domain and its key concepts and relationships;
 - The description of the European Cancer Common Logical Model, a more detailed but still platform-independent model, in which each concept is mapped to entities and attributes and relationships between entities are explicitly defined;
-- Guidance on how the common conceptual and logical models can be adopted by different Standard Development Organizations (SDOs) to formalize technical specifications;
-- The HL7 FHIR representation of the model, expressed through profiles and related artefacts;
-- Documentation supporting the mapping of the common model to OMOP, enabling consistent secondary use of data for research and analytics based on the same shared foundation.
+
+The common conceptual and logical models are intended to provide a shared, standard-independent foundation for subsequent technical specifications and mappings. Future iterations of this Implementation Guide are expected to progressively address:
+- guidance for the adoption of the common model by different Standards Development Organizations (SDOs);
+- its representation in HL7 FHIR through profiles and related artefacts;
+- its mapping to OMOP to support the consistent secondary use of cancer data for research and analytics.
 
 By sharing the same conceptual and logical model, this approach enables data to be mapped consistently from one standard specification (e.g. HL7 FHIR) to another (e.g. OMOP), supporting interoperability between primary data exchange and secondary data use.
