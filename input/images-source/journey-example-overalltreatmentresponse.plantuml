@@ -3,24 +3,24 @@ top to bottom direction
 hide methods
 skinparam classAttributeIconSize 0
 
-class "OverallCancerTreatmentResponse1-Example" as OverallCancerTreatmentResponse1 [[Binary-OverallCancerTreatmentResponse1-Example.html]] {
+class "OverallCancerTreatmentResponse1-Example" as OverallCancerTreatmentResponse1 [[StructureDefinition-OverallCancerTreatmentResponse.html#example-1-overall-cancer-treatment-response-1]] {
   TreatmentResponseType: Complete Remission
   Date: 2018-10-30
 }
 
-class "ClinicalCancerProgression1-Example" as ClinicalCancerProgression1 [[Binary-ClinicalCancerProgression1-Example.html]] {
+class "ClinicalCancerProgression1-Example" as ClinicalCancerProgression1 [[StructureDefinition-ClinicalCancerProgression.html#example-1-clinical-cancer-progression-1]] {
   DiseaseStatus: Complete Remission
   AssertedDate: 2018-10-30
 }
 
-class "FollowUp1-Example" as FollowUp1 [[Binary-FollowUp1-Example.html]] {
+class "FollowUp1-Example" as LastFollowUp1 [[StructureDefinition-LastFollowUp.html#example-1-follow-up-1]] {
   VitalStatus: Alive
   EvidenceOfDisease: False
   Date: 2018-10-30
 }
 
-class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[Binary-CancerConditionAtDiagnosis1-Example.html]] {}
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
+class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
 
 OverallCancerTreatmentResponse1 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis
 ClinicalCancerProgression1 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis

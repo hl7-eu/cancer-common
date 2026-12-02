@@ -3,27 +3,27 @@ top to bottom direction
 hide methods
 skinparam classAttributeIconSize 0
 
-class "OverallCancerTreatmentResponse2-Example" as OverallCancerTreatmentResponse2 [[Binary-OverallCancerTreatmentResponse2-Example.html]] {
+class "OverallCancerTreatmentResponse2-Example" as OverallCancerTreatmentResponse2 [[StructureDefinition-OverallCancerTreatmentResponse.html#example-2-overall-cancer-treatment-response-2]] {
   TreatmentResponseType: Partial Remission
   Date: 2020-01-02
 }
 
-class "ClinicalCancerProgression5-Example" as ClinicalCancerProgression5 [[Binary-ClinicalCancerProgression5-Example.html]] {
+class "ClinicalCancerProgression5-Example" as ClinicalCancerProgression5 [[StructureDefinition-ClinicalCancerProgression.html#example-5-clinical-cancer-progression-5]] {
   DiseaseStatus: Partial Remission
   AssertedDate: 2020-01-02
   ExtentType: Loco-regional
   LocoRegionalSites: Head, face, and neck (including supraclavicular)
 }
 
-class "FollowUp5-Example" as FollowUp5 [[Binary-FollowUp5-Example.html]] {
+class "FollowUp5-Example" as LastFollowUp5 [[StructureDefinition-LastFollowUp.html#example-5-follow-up-5]] {
   VitalStatus: Alive
   EvidenceOfDisease: True
   Date: 2020-01-02
 }
 
-class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[Binary-CancerConditionAtDiagnosis1-Example.html]] {}
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
-class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[Binary-ClinicalCancerProgression4-Example.html]] {}
+class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
+class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[StructureDefinition-ClinicalCancerProgression.html#example-4-clinical-cancer-progression-4]] {}
 
 OverallCancerTreatmentResponse2 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis
 OverallCancerTreatmentResponse2 --> ClinicalCancerProgression4 : ClinicalCancerProgression
