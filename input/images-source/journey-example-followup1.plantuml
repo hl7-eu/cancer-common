@@ -3,7 +3,7 @@ top to bottom direction
 hide methods
 skinparam classAttributeIconSize 0
 
-class "ClinicalCancerProgression2-Example" as ClinicalCancerProgression2 [[Binary-ClinicalCancerProgression2-Example.html]] {
+class "ClinicalCancerProgression2-Example" as ClinicalCancerProgression2 [[StructureDefinition-ClinicalCancerProgression.html#example-2-clinical-cancer-progression-2]] {
   DiseaseStatus: Complete Remission
   AssertedDate: 2019-02-28
 }
@@ -14,8 +14,8 @@ class "FollowUp2-Example" as FollowUp2 [[Binary-FollowUp2-Example.html]] {
   Date: 2019-02-28
 }
 
-class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[Binary-CancerConditionAtDiagnosis1-Example.html]] {}
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
+class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
 
 ClinicalCancerProgression2 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis
 FollowUp2 --> CancerPatient1 : subject

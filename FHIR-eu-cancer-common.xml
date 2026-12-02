@@ -6,18 +6,18 @@
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
 <artifact id="StructureDefinition/ActiveSurveillance" key="StructureDefinition-ActiveSurveillance" name="Active Surveillance"/>
-<artifact id="Binary/CancerConditionAtDiagnosis1-Example" key="Binary-CancerConditionAtDiagnosis1-Example" name="Cancer Condition at Diagnosis Example"/>
+<artifact deprecated="true" id="Binary/CancerConditionAtDiagnosis1-Example" key="Binary-CancerConditionAtDiagnosis1-Example" name="Cancer Condition at Diagnosis Example"/>
 <artifact id="StructureDefinition/CancerPatient" key="StructureDefinition-CancerPatient" name="Cancer Patient"/>
-<artifact id="Binary/CancerPatient1-Example" key="Binary-CancerPatient1-Example" name="Cancer Patient Example"/>
+<artifact deprecated="true" id="Binary/CancerPatient1-Example" key="Binary-CancerPatient1-Example" name="Cancer Patient Example"/>
 <artifact id="StructureDefinition/CancerConditionAtDiagnosis" key="StructureDefinition-CancerConditionAtDiagnosis" name="CancerConditionAtDiagnosis"/>
 <artifact id="StructureDefinition/CancerStage" key="StructureDefinition-CancerStage" name="CancerStage"/>
-<artifact id="Binary/ClinicalCancerProgression1-Example" key="Binary-ClinicalCancerProgression1-Example" name="Clinical Cancer Progression 1 Example"/>
-<artifact id="Binary/ClinicalCancerProgression2-Example" key="Binary-ClinicalCancerProgression2-Example" name="Clinical Cancer Progression 2 Example"/>
-<artifact id="Binary/ClinicalCancerProgression3-Example" key="Binary-ClinicalCancerProgression3-Example" name="Clinical Cancer Progression 3 Example"/>
-<artifact id="Binary/ClinicalCancerProgression4-Example" key="Binary-ClinicalCancerProgression4-Example" name="Clinical Cancer Progression 4 Example"/>
-<artifact id="Binary/ClinicalCancerProgression5-Example" key="Binary-ClinicalCancerProgression5-Example" name="Clinical Cancer Progression 5 Example"/>
-<artifact id="Binary/ClinicalCancerProgression6-Example" key="Binary-ClinicalCancerProgression6-Example" name="Clinical Cancer Progression 6 Example"/>
-<artifact id="Binary/CancerStageClinical1-Example" key="Binary-CancerStageClinical1-Example" name="Clinical Cancer Stage Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression1-Example" key="Binary-ClinicalCancerProgression1-Example" name="Clinical Cancer Progression 1 Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression2-Example" key="Binary-ClinicalCancerProgression2-Example" name="Clinical Cancer Progression 2 Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression3-Example" key="Binary-ClinicalCancerProgression3-Example" name="Clinical Cancer Progression 3 Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression4-Example" key="Binary-ClinicalCancerProgression4-Example" name="Clinical Cancer Progression 4 Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression5-Example" key="Binary-ClinicalCancerProgression5-Example" name="Clinical Cancer Progression 5 Example"/>
+<artifact deprecated="true" id="Binary/ClinicalCancerProgression6-Example" key="Binary-ClinicalCancerProgression6-Example" name="Clinical Cancer Progression 6 Example"/>
+<artifact deprecated="true" id="Binary/CancerStageClinical1-Example" key="Binary-CancerStageClinical1-Example" name="Clinical Cancer Stage Example"/>
 <artifact id="StructureDefinition/ClinicalCancerProgression" key="StructureDefinition-ClinicalCancerProgression" name="ClinicalCancerProgression"/>
 <artifact id="Observation/ComorbidityObservation1-Example" key="Observation-ComorbidityObservation1-Example" name="ComorbidityObservation1-Example"/>
 <artifact id="Binary/FollowUp1-Example" key="Binary-FollowUp1-Example" name="Follow-Up 1 Example"/>
@@ -39,19 +39,19 @@
 <artifact deprecated="true" id="Binary/LastFollowUp7-Example" key="Binary-LastFollowUp7-Example" name="Last Follow-Up 7 Example"/>
 <artifact deprecated="true" id="StructureDefinition/LastFollowUp" key="StructureDefinition-LastFollowUp" name="LastFollowUp"/>
 <artifact id="StructureDefinition/observation-comorbidity-eu-ccm" key="StructureDefinition-observation-comorbidity-eu-ccm" name="Observation: Comorbidities"/>
-<artifact id="Binary/OverallCancerTreatmentResponse1-Example" key="Binary-OverallCancerTreatmentResponse1-Example" name="Overall Cancer Treatment Response 1 Example"/>
-<artifact id="Binary/OverallCancerTreatmentResponse2-Example" key="Binary-OverallCancerTreatmentResponse2-Example" name="Overall Cancer Treatment Response 2 Example"/>
+<artifact deprecated="true" id="Binary/OverallCancerTreatmentResponse1-Example" key="Binary-OverallCancerTreatmentResponse1-Example" name="Overall Cancer Treatment Response 1 Example"/>
+<artifact deprecated="true" id="Binary/OverallCancerTreatmentResponse2-Example" key="Binary-OverallCancerTreatmentResponse2-Example" name="Overall Cancer Treatment Response 2 Example"/>
 <artifact id="StructureDefinition/OverallCancerTreatmentResponse" key="StructureDefinition-OverallCancerTreatmentResponse" name="OverallCancerTreatmentResponse"/>
 <artifact id="Parameters/exp-params" key="Parameters-exp-params" name="Parameters for Terminology expansion using Snomed-CT international edition"/>
-<artifact id="Binary/CancerStagePathological1-Example" key="Binary-CancerStagePathological1-Example" name="Pathological Cancer Stage Example"/>
+<artifact deprecated="true" id="Binary/CancerStagePathological1-Example" key="Binary-CancerStagePathological1-Example" name="Pathological Cancer Stage Example"/>
 <artifact id="StructureDefinition/patient-eu-ccm" key="StructureDefinition-patient-eu-ccm" name="Patient (CCM)"/>
 <artifact id="Patient/Patient1-Example" key="Patient-Patient1-Example" name="Patient1-Example"/>
 <artifact id="Practitioner/Practitioner1-Example" key="Practitioner-Practitioner1-Example" name="Practitioner1-Example"/>
 <artifact id="StructureDefinition/Radiotherapy" key="StructureDefinition-Radiotherapy" name="Radiotherapy"/>
-<artifact id="Binary/Radiotherapy1-Example" key="Binary-Radiotherapy1-Example" name="Radiotherapy Example"/>
+<artifact deprecated="true" id="Binary/Radiotherapy1-Example" key="Binary-Radiotherapy1-Example" name="Radiotherapy Example"/>
 <artifact id="StructureDefinition/Surgery" key="StructureDefinition-Surgery" name="Surgery"/>
-<artifact id="Binary/Surgery1-Example" key="Binary-Surgery1-Example" name="Surgery Example"/>
-<artifact id="Binary/SystemicTreatment1-Example" key="Binary-SystemicTreatment1-Example" name="Systemic Treatment 1 Example"/>
+<artifact deprecated="true" id="Binary/Surgery1-Example" key="Binary-Surgery1-Example" name="Surgery Example"/>
+<artifact deprecated="true" id="Binary/SystemicTreatment1-Example" key="Binary-SystemicTreatment1-Example" name="Systemic Treatment 1 Example"/>
 <artifact id="StructureDefinition/SystemicTreatment" key="StructureDefinition-SystemicTreatment" name="SystemicTreatment"/>
 <page key="NA" name="(NA)"/>
 <page key="many" name="(many)"/>

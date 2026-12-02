@@ -10,7 +10,7 @@ class "FollowUp7-Example" as FollowUp7 [[Binary-FollowUp7-Example.html]]{
   DeathDate: 2020-06-28
 }
 
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
 
 FollowUp7 --> CancerPatient1 : subject
 @enduml

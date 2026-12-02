@@ -3,21 +3,21 @@ top to bottom direction
 hide methods
 skinparam classAttributeIconSize 0
 
-class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[Binary-ClinicalCancerProgression4-Example.html]] {
+class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[StructureDefinition-ClinicalCancerProgression.html#example-4-clinical-cancer-progression-4]] {
   DiseaseStatus: Recurrence
   AssertedDate: 2019-08-31
   ExtentType: Loco-regional
   LocoRegionalSites: Intrathoracic lymph nodes
 }
 
-class "FollowUp4-Example" as FollowUp4 [[Binary-FollowUp4-Example.html]] {
+class "FollowUp4-Example" as LastFollowUp4 [[StructureDefinition-LastFollowUp.html#example-4-follow-up-4]] {
   VitalStatus: Alive
   EvidenceOfDisease: True
   Date: 2019-08-31
 }
 
-class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[Binary-CancerConditionAtDiagnosis1-Example.html]] {}
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
+class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
 
 ClinicalCancerProgression4 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis
 FollowUp4 --> CancerPatient1 : subject
