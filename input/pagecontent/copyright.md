@@ -6,6 +6,8 @@ It is licensed under the Creative Commons Public Domain dedication (CC0 1.0), al
 
 HL7® and FHIR® are registered trademarks of Health Level Seven International, and their use in this Implementation Guide is by permission.
 
+OMOP® and the OMOP Common Data Model (OMOP CDM) are developed and maintained by the OHDSI community. The OMOP CDM is made available under the Apache License 2.0.
+
 This Implementation Guide includes references to external terminologies. Terminology licenses, where required, must be obtained from the relevant rights holder or authorized distributor.
 
 {% include ip-statements.xhtml %}
