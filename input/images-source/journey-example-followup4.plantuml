@@ -15,7 +15,7 @@ class "ClinicalCancerProgression5-Example" as ClinicalCancerProgression5 [[Struc
   LocoRegionalSites: Head, face, and neck (including supraclavicular)
 }
 
-class "FollowUp5-Example" as LastFollowUp5 [[StructureDefinition-LastFollowUp.html#example-5-follow-up-5]] {
+class "FollowUp5-Example" as FollowUp5 [[StructureDefinition-FollowUp.html#example-5-follow-up-5]] {
   VitalStatus: Alive
   EvidenceOfDisease: True
   Date: 2020-01-02

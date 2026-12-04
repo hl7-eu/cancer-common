@@ -10,7 +10,7 @@ class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[Struc
   LocoRegionalSites: Intrathoracic lymph nodes
 }
 
-class "FollowUp4-Example" as LastFollowUp4 [[StructureDefinition-LastFollowUp.html#example-4-follow-up-4]] {
+class "FollowUp4-Example" as FollowUp4 [[StructureDefinition-FollowUp.html#example-4-follow-up-4]] {
   VitalStatus: Alive
   EvidenceOfDisease: True
   Date: 2019-08-31
