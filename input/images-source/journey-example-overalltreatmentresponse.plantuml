@@ -13,7 +13,7 @@ class "ClinicalCancerProgression1-Example" as ClinicalCancerProgression1 [[Struc
   AssertedDate: 2018-10-30
 }
 
-class "FollowUp1-Example" as LastFollowUp1 [[StructureDefinition-LastFollowUp.html#example-1-follow-up-1]] {
+class "FollowUp1-Example" as FollowUp1 [[StructureDefinition-FollowUp.html#example-1-follow-up-1]] {
   VitalStatus: Alive
   EvidenceOfDisease: False
   Date: 2018-10-30

@@ -10,7 +10,7 @@ class "ClinicalCancerProgression6-Example" as ClinicalCancerProgression6 [[Struc
   MetastaticSites: Short bones of upper limb and associated joints
 }
 
-class "FollowUp6-Example" as LastFollowUp6 [[StructureDefinition-LastFollowUp.html#example-6-follow-up-6]] {
+class "FollowUp6-Example" as FollowUp6 [[StructureDefinition-FollowUp.html#example-6-follow-up-6]] {
   VitalStatus: Alive
   EvidenceOfDisease: True
   Date: 2020-04-15
