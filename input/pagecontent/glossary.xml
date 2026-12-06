@@ -281,9 +281,9 @@
         </td>
       </tr>
 
-      <!-- Last Follow Up --> 
-      <tr id="concept-last-follow-up">
-        <td><strong>Last Follow Up</strong></td>
+      <!-- Follow Up --> 
+      <tr id="concept-follow-up">
+        <td><strong>Follow Up</strong></td>
         <td>
           <p>
             Represents the patient’s health status information collected during the most recent follow-up visit. It has: 
