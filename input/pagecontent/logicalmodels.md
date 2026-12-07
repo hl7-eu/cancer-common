@@ -63,34 +63,7 @@ FHIR Logical Model: [StructureDefinition-CancerConditionAtDiagnosis.html](Struct
 Represents the stage at first diagnosis and can be clinical or pathological.  
 A clinical stage is always expected and is usually defined based on imaging evidence. A pathological stage may additionally be recorded, when available, and is defined based on surgical evidence.
 
-Different staging or grading classification systems are used in oncology, depending on the tumour type and clinical context.  
-At the logical model level, this guide does not restrict the set of supported classification systems.
-
-The **staging system may be represented in two different ways**, depending on whether the classification is **composite** or **single‑value** in nature.
-
-For **TNM**, and other composite staging systems used for most solid tumours, the staging framework is explicitly indicated using the *classificationType* element, and the stage is represented through
-multiple *stageValue* elements (e.g. T, N, and M).
-
-For **other staging or grading systems**, which are typically represented by a single value (e.g. FIGO stage, Gleason / ISUP Grade Group), the classification is **implicitly expressed** through
-the value of *stageValue.code*, and the *classificationType* element is typically **not populated**.
-
-Examples of commonly used classification systems include:
-* **TNM**, widely adopted for most solid tumours;
-* **Gleason / ISUP Grade Group**, used for prostate cancer grading;
-* **FIGO** staging systems, used for gynaecological malignancies;
-* other tumour‑specific staging or grading systems used in clinical practice.
-
-These examples are provided for illustration purposes and are not intended to represent an exhaustive or prescriptive list.
-
-The stage information itself is **not represented as a single atomic field**.  
-Instead, it is captured through one or more **stageValue** elements, each expressed as a **code / value pair**:
-
-* *stageValue.code* identifies *which staging element or classification is being reported*  
-  (e.g. T category, N category, M category, FIGO stage group, Gleason grade group);
-* *stageValue.value* captures *the corresponding value*  
-  (e.g. T2, N1, M0, IIIB, Grade Group 4).
-
-This approach supports both:
+This model supports both:
 * **single‑value staging systems**, where a single *stageValue* is sufficient;
 * **composite staging systems**, such as **TNM**, where multiple *stageValue* elements are used.
 
