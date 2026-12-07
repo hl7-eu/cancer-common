@@ -244,3 +244,20 @@ Represents the evolution of the disease over time, documenting changes in diseas
 
 FHIR Logical Model: [StructureDefinition-ClinicalCancerProgression.html](StructureDefinition-ClinicalCancerProgression.html)
 
+### Logical Models Summary
+
+The following table provides a summary of all logical models defined in this guide, with a brief description and a direct link to their corresponding FHIR StructureDefinition page.
+
+| Logical Model | Description | StructureDefinition |
+|---|---|---|
+| **CancerConditionAtDiagnosis** | Represents the cancer condition at initial diagnosis, including tumour characteristics and diagnostic context. | [CancerConditionAtDiagnosis](StructureDefinition-CancerConditionAtDiagnosis.html) |
+| **CancerStage** | Represents the clinical and/or pathological stage at first diagnosis. | [CancerStage](StructureDefinition-CancerStage.html) |
+| **Imaging** | Represents diagnostic imaging procedures used to establish the diagnosis and clinical stage. | [Imaging](StructureDefinition-Imaging.html) |
+| **CancerPatient** | Represents the patient and acts as the central subject for all clinical events throughout the cancer journey. | [CancerPatient](StructureDefinition-CancerPatient.html) |
+| **Surgery** | Represents a surgical treatment episode, either as part of initial treatment or following disease progression. | [Surgery](StructureDefinition-Surgery.html) |
+| **ActiveSurveillance** | Represents a management strategy involving patient monitoring without active treatment, before documented disease progression. | [ActiveSurveillance](StructureDefinition-ActiveSurveillance.html) |
+| **Radiotherapy** | Represents a radiotherapy treatment course, including its intent, timing, and anatomical target. | [Radiotherapy](StructureDefinition-Radiotherapy.html) |
+| **SystemicTreatment** | Represents a systemic anti-cancer treatment episode, such as chemotherapy or immunotherapy. | [SystemicTreatment](StructureDefinition-SystemicTreatment.html) |
+| **OverallCancerTreatmentResponse** | Represents the overall assessment of the cancer condition's response to treatment at a specific time point. | [OverallCancerTreatmentResponse](StructureDefinition-OverallCancerTreatmentResponse.html) |
+| **FollowUp** | Represents the patient's status at a specific follow-up visit, including vital status and disease status. | [FollowUp](StructureDefinition-FollowUp.html) |
+| **ClinicalCancerProgression** | Represents disease evolution over time, documenting changes in disease status and extent. | [ClinicalCancerProgression](StructureDefinition-ClinicalCancerProgression.html) |
