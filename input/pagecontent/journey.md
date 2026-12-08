@@ -54,108 +54,35 @@ Although continued follow up is generally intended, **loss to follow up** may oc
 
 ### Illustrative Example of a Typical Cancer Journey
 
-The following section presents an illustrative example of a Typical Cancer Journey, intended to show how the [European Cancer Common Conceptual Model](conceptualmodel.html) can be applied to represent the evolution of a cancer condition over time.
+The following example illustrates how the [European Cancer Common Conceptual Model](conceptualmodel.html) can be used to describe the evolution of a cancer condition throughout a patient's journey.
 
-The example is provided for explanatory purposes only and does not represent a clinical guideline or a recommended care pathway. Its goal is to make the conceptual model more concrete by illustrating how its core concepts and relationships can be used to describe a longitudinal cancer journey, from diagnosis through treatment, follow up, disease evolution, and final outcomes.
-
-This page focuses on the conceptual level, showing how the cancer journey can be described using the entities and relationships defined in the conceptual model, together with schematic representations of the main steps and their temporal ordering. A more detailed view of how data are instantiated and evolve over time is provided in dedicated [Data Evolution](journey-data-evolution.html) page. The [Logical Model](logicalmodels.html) is described in a dedicated section of this Implementation Guide, where a corresponding Data Evolution at the logical level is also presented in greater detail.
+It is provided for explanatory purposes only and does not represent a clinical guideline or a recommended care pathway. Its purpose is to illustrate the main clinical events and transitions that may occur throughout a cancer journey, from diagnosis to treatment, follow-up, disease evolution, and final outcomes.
 
 #### The overall journey
 
-An example of this journey is described in Figure 2 where steps, relevant dates, and information collected or updated are highlighted.
+The example follows Mary, whose cancer journey begins with diagnostic investigations leading to the identification and characterisation of a cancer condition.
 
-<div style="overflow-x:auto; text-align:center;">
-  <p></p>
-  <figure>
-    <a href="journeyOverview.png" target="_blank">
-      <img src="journeyOverview.png" alt="Cancer Journey" style="height:45rem;">
-    </a>
-    <figcaption><strong>Figure 2: an example of a cancer patient journey [click to zoom]</strong></figcaption>
-  </figure>
-  <p></p>
-</div>
-<br/>
+Following diagnosis, Mary undergoes initial treatment consisting of surgery and radiotherapy. Subsequent clinical assessments establish that the cancer is in complete remission.
 
-1. DIAGNOSIS + FIRST TREATMENT: After a set of procedures, Mary arrives at the Good Health Hospital, where she undergoes a magnetic resonance imaging examination (Imaging.Type=MRI, Imaging1.BodySite=XXX). Based on the imaging results, clinicians identify the presence of a cancer condition and record the diagnosis evidence date as the imaging date (CancerConditionAtDiagnosis.ImagingDate=2018/05/01, CancerConditionAtDiagnosis.HistologyBehaviour=XXX, CancerConditionAtDiagnosis.BodySite=XXX, CancerConditionAtDiagnosis.TumorGrade=XXX,). Clinicians collect Mary’s demographic information and comorbidities (CancerPatient) and define the initial cancer stage as clinical, based on imaging findings (CancerStage.Type=Clinical, CancerStage.ClassificationType=TNM, CancerStage.Value=[T2,N0,M0], CancerStage.EvidenceReference=Imaging 1). The cancer is first treated with a surgery performed on 2018/06/12 (Surgery.Date=2018/06/12, Surgery.Intent=Definitive, Surgery.Subject=CancerPatient, Surgery.CancerConditionAtDiagnosisReference=CancerConditionAtDiagnosis, Surgery.BodySite=XXX). Following the surgical procedure, the cancer stage is reassessed and defined as pathological, based on surgical findings (CancerStage.Type=Pathological, CancerStage.ClassificationType=TNM, CancerStage.Value=[T2,N1,M0], CancerStage.EvidenceReference=Surgery). After surgery, Mary undergoes a course of radiotherapy from 2018/09/10 to 2018/10/12, with definitive intent (Radiotherapy.StartDate=2018/09/10, Radiotherapy.EndDate=2018/10/12, Radiotherapy.BodySite=XXX, Radiotherapy.Intent=Definitive, Radiotherapy.Subject=CancerPatient, Radiotherapy.CancerConditionAtDiagnosisReference=CancerConditionAtDiagnosis).
-1. OVERALL TREATMENT RESPONSE: After one or more diagnostic tests, Mary has a visit on 2018/10/30, during which clinicians first evaluate the response to the initial treatment. The overall response is assessed as complete remission (OverallCancerTreatmentResponse1.TreatmentResponseType=CompleteRemission, OverallCancerTreatmentResponse1.Date=2018/10/30, OverallCancerTreatmentResponse1.CancerConditionAtDiagnosisReference=CancerConditionAtDiagnosis). Based on this treatment response assessment, clinicians subsequently update the disease status, recording a complete remission (ClinicalCancerProgression1.DiseaseStatus=CompleteRemission, ClinicalCancerProgression1.AssertedDate=2018/10/30, ClinicalCancerProgression1.ExtentType=Null). Mary is alive with no evidence of disease (FollowUp1.VitalStatus=Alive, FollowUp1.EvidenceOfDisease=No, FollowUp1.Date=2018/10/30, FollowUp1.Subject=CancerPatient).
-1. EVIDENCE + FOLLOWUP VISIT: After one or more diagnostic tests, Mary has a follow up visit on 2019/02/28, when clinicians confirm complete remission (ClinicalCancerProgression2.DiseaseStatus=CompleteRemission, ClinicalCancerProgression2.AssertedDate=2019/02/28). Mary remains alive with no evidence of disease (FollowUp2.VitalStatus=Alive, FollowUp2.EvidenceOfDisease=No, FollowUp2.Date=2019/02/28).
-1. EVIDENCE + FOLLOWUP VISIT: After one or more diagnostic tests, Mary has another follow up visit on 2019/05/30, when clinicians confirm complete remission (ClinicalCancerProgression3.DiseaseStatus=CompleteRemission, ClinicalCancerProgression3.AssertedDate=2019/05/30). Mary is still alive with no evidence of disease (FollowUp3.VitalStatus=Alive, FollowUp3.EvidenceOfDisease=No, FollowUp3.Date=2019/05/30).
-1. EVIDENCE + FOLLOWUP VISIT (DISEASE EVOLUTION): After one or more diagnostic tests, Mary has a visit on 2019/08/31, when clinicians evaluate a recurrence (ClinicalCancerProgression4.DiseaseStatus=Recurrence, ClinicalCancerProgression4.AssertedDate=2019/08/31). The recurrence is described as loco regional (ClinicalCancerProgression4.ExtentType=Loco-regional, ClinicalCancerProgression4.LocoRegionalSites=XXXXX). Mary is alive with evidence of disease (FollowUp4.VitalStatus=Alive, FollowUp4.EvidenceOfDisease=Yes, FollowUp4.Date=2019/08/31)
-1. TREATMENT: The cancer is treated with a systemic therapy from 2019/09/10 to 2019/12/16 (SystemicTreatment1.Type=Chemotherapy, SystemicTreatment1.StartDate=2019/09/10, SystemicTreatment1.EndDate=2019/12/16, SystemicTreatment1.Intent=Definitive, SystemicTreatment1.Subject=CancerPatient, SystemicTreatment1.CancerConditionAtDiagnosisReference=CancerConditionAtDiagnosis, SystemicTreatment1.ClinicalCancerProgressionReference=ClinicalCancerProgression4).
-1. EVIDENCE + FOLLOWUP VISIT: After one or more diagnostic tests, Mary has a visit on 2020/01/02. Clinicians first evaluate the response to the systemic treatment administered following the previous disease recurrence. The overall treatment response is assessed as partial remission (OverallCancerTreatmentResponse2.TreatmentResponseType=PartialRemission, OverallCancerTreatmentResponse2.Date=2020/01/02, OverallCancerTreatmentResponse2.CancerConditionAtDiagnosisReference=CancerConditionAtDiagnosis, OverallCancerTreatmentResponse2.ClinicalCancerProgressionReference=ClinicalCancerProgression4). This response assessment refers to the previously recorded ClinicalCancerProgression (defined at the time of recurrence) and is used as the basis to subsequently update the disease status at the current visit. Clinicians therefore record a partial remission (ClinicalCancerProgression5.DiseaseStatus=PartialRemission, ClinicalCancerProgression5.AssertedDate=2020/01/02, ClinicalCancerProgression5.ExtentType=Loco-regional, ClinicalCancerProgression5.LocoRegionalSites=XXXXX). Mary remains alive with evidence of disease (FollowUp5.VitalStatus=Alive, FollowUp5.EvidenceOfDisease=Yes, FollowUp5.Date=2020/01/02).
-1. EVIDENCE + FOLLOWUP VISIT (DISEASE EVOLUTION): After one or more diagnostic tests, Mary has a visit on 2020/04/15, when clinicians evaluate disease progression (ClinicalCancerProgression6.DiseaseStatus=Progression, ClinicalCancerProgression6.AssertedDate=2020/04/15). The disease extent is metastatic (ClinicalCancerProgression6.ExtentType=Metastatic, ClinicalCancerProgression6.MetastaticSites=XXXXX). Mary is alive with evidence of disease (FollowUp6.VitalStatus=Alive, FollowUp6.EvidenceOfDisease=Yes, FollowUp6.Date=2020/04/15).
-1. PATIENT'S DEATH: Mary dies on 2020/06/28 (FollowUp7.VitalStatus=Dead, FollowUp7.Date=2020/06/28, FollowUp7.DeathDate=2020/06/28, FollowUp7.Subject=CancerPatient, FollowUp7.CauseOfDeath=XXX).
+During the following visits, complete remission is confirmed. However, a later assessment identifies a loco-regional recurrence, leading to the initiation of a second treatment course based on systemic therapy.
 
+Following this treatment, the disease is assessed as being in partial remission. During a subsequent follow-up visit, further disease progression is identified, with metastatic involvement.
+
+Mary eventually dies, marking the end of the illustrated cancer journey.
+
+This example highlights the iterative nature of cancer care, in which clinical evidence, assessments, and treatment decisions contribute to the ongoing evaluation of the disease and the patient's status.
+
+Figure 2 provides a simplified overview of the main steps in this journey.
 
 <div style="text-align:center;">
   <p></p>
   <figure>
       {% include CancerJourney.svg %}
-      <figcaption><strong>Figure 3: the cancer journey: overall flow</strong></figcaption>
+      <figcaption><strong>Figure 2: the cancer journey: overall flow</strong></figcaption>
   </figure>
   <p></p>
 </div>
 
+For a detailed representation of how the corresponding information is captured and evolves throughout this example, see [Data Evolution](journey-data-evolution.html).
 
-
-<!-- #### Data Collection per step
-
-##### From diagnosis to first follow-up
-<div style="text-align:center;">
-  <p></p>
-  <figure>
-      {% include CancerJourneyData1.svg %}
-      <figcaption><strong>Figure 4: the cancer journey: from diagnosis to first follow-up</strong></figcaption>
-  </figure>
-  <p></p>
-</div>
-
-Key data captured in this phase
-
-- Presentation and evidence dates; type of evidence (imaging, pathology, labs) and results.
-- Condition assertion: primary site, histology, behavior; assertion/confirmation date.
-- Staging: scheme/version (e.g., AJCC), stage group and date; staging basis.
-- Initial management plan and intent; care team and performing organization.
-- First follow-up appointment date and any early assessment of response.
-
-##### From first follow-up to first drug treatment
-<div style="text-align:center;">
-  <p></p>
-  <figure>
-      {% include CancerJourneyData2.svg %}
-      <figcaption><strong>Figure 5: the cancer journey: from first follow-up to first drug treatment</strong></figcaption>
-  </figure>
-  <p></p>
-</div>
-
-Key data captured in this phase
-
-- Treatment decision date and modality (surgery, radiation, systemic).
-- Surgical details (if applicable): procedure, site, margins, path results and dates.
-- Radiation (if applicable): plan, modality, dose/fractions, start date.
-- Systemic therapy plan: regimen/agents, line of therapy, intent, planned start date.
-- Follow-up assessments: clinical status, imaging/lab updates, ECOG/PS if used.
-
-##### From first drug treatment to patient death
-<div style="text-align:center;">
-  <p></p>
-  <figure>
-      {% include CancerJourneyData3.svg %}
-      <figcaption><strong>Figure 6: the cancer journey: from first drug treatment to patient death</strong></figcaption>
-  </figure>
-  <p></p>
-</div>
-
-Key data captured in this phase
-
-- Systemic treatment administration: start/stop dates, cycles, dosing changes, holds.
-- Response evaluations (e.g., RECIST): assessment date and outcome (CR/PR/SD/PD).
-- Adverse events: dates, grade/severity, relationship to treatment, actions taken.
-- Progression/recurrence events: date, site/pattern, basis of determination.
-- Subsequent lines of therapy and outcomes; death date and, if available, cause.
-
-
-#### Data evolution
-
-Details are provided on the page [Data evolution](journey-data-evolution.html) -->
-
+The concrete representation of the example using the logical models is provided in the dedicated [Logical Model Example](journey-example.html) page.
