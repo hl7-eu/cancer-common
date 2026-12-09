@@ -1,18 +1,18 @@
 @startuml
 
-scale 0.8
+skinparam defaultTextAlignment center
 
 title Cancer Journey – Conceptual Flow
 
-start 
-:DIAGNOSIS + FIRST TREATMENT;
-:EVIDENCE + OVERALL TREATMENT RESPONSE;
-:EVIDENCE + FOLLOWUP VISIT;
-:EVIDENCE + FOLLOWUP VISIT;
-:EVIDENCE + FOLLOWUP VISIT (Disease evolution);
-:TREATMENT;
-:EVIDENCE + FOLLOWUP VISIT;
-:EVIDENCE + FOLLOWUP VISIT (Disease evolution);
-:PATIENT's DEATH;
-stop
+(*) -right-> "DIAGNOSIS\n+ FIRST TREATMENT" as Step1
+Step1 -right-> "EVIDENCE\n+ OVERALL TREATMENT RESPONSE" as Step2
+Step2 -right-> "EVIDENCE\n+ FOLLOWUP VISIT" as Step3
+Step3 -right-> "EVIDENCE\n+ FOLLOWUP VISIT" as Step4
+Step4 -right-> "EVIDENCE\n+ FOLLOWUP VISIT\n(Disease evolution)" as Step5
+Step5 -right-> "TREATMENT" as Step6
+Step6 -right-> "EVIDENCE\n+ FOLLOWUP VISIT" as Step7
+Step7 -right-> "EVIDENCE\n+ FOLLOWUP VISIT\n(Disease evolution)" as Step8
+Step8 -right-> "PATIENT'S DEATH" as Step9
+Step9 -right-> (*)
+
 @enduml

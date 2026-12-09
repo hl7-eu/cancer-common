@@ -13,6 +13,14 @@ At a high level, the cancer journey can be described as an **iterative, evidence
 The following figure provides a high level representation of a typical cancer journey.
 
 <div style="text-align:center;">
+  <style>
+    figure svg {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+      margin: 0 auto;
+    }
+  </style>
   <p></p>
   <figure>
     {% include overall-process.svg %}
@@ -58,6 +66,17 @@ The following example illustrates how the [European Cancer Common Conceptual Mod
 
 It is provided for explanatory purposes only and does not represent a clinical guideline or a recommended care pathway. Its purpose is to illustrate the main clinical events and transitions that may occur throughout a cancer journey, from diagnosis to treatment, follow-up, disease evolution, and final outcomes.
 
+Figure 2 provides a simplified overview of the main steps in this journey.
+
+<div style="text-align:center;">
+  <p></p>
+  <figure>
+      {% include CancerJourney.svg %}
+      <figcaption><strong>Figure 2: the cancer journey: overall flow</strong></figcaption>
+  </figure>
+  <p></p>
+</div>
+
 #### The overall journey
 
 The example follows Mary, whose cancer journey begins with diagnostic investigations leading to the identification and characterisation of a cancer condition.
@@ -71,17 +90,6 @@ Following this treatment, the disease is assessed as being in partial remission.
 Mary eventually dies, marking the end of the illustrated cancer journey.
 
 This example highlights the iterative nature of cancer care, in which clinical evidence, assessments, and treatment decisions contribute to the ongoing evaluation of the disease and the patient's status.
-
-Figure 2 provides a simplified overview of the main steps in this journey.
-
-<div style="text-align:center;">
-  <p></p>
-  <figure>
-      {% include CancerJourney.svg %}
-      <figcaption><strong>Figure 2: the cancer journey: overall flow</strong></figcaption>
-  </figure>
-  <p></p>
-</div>
 
 For a detailed representation of how the corresponding information is captured and evolves throughout this example, see [Data Evolution](journey-data-evolution.html).
 
