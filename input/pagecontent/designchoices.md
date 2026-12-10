@@ -1,5 +1,16 @@
 # Design Choices
 
+Dependencies on international and European FHIR specifications
+
+The guide aims to maintain an international and European scope and therefore avoids introducing dependencies on country-specific FHIR Implementation Guides, such as the HL7 US mCODE Implementation Guide, even when the referenced profiles are future or informative.
+
+- Dependencies should be limited to:
+- Base FHIR R4 specifications.
+- International HL7 Implementation Guides.
+- HL7 Europe base Implementation Guides.
+
+Where concepts or requirements from country-specific specifications such as mCODE are relevant, equivalent European artefacts should be defined within the http://hl7.eu/fhir/ namespace rather than introducing a direct dependency on the original specification.
+
 ## Cancer Staging and Grading
 
 Different staging or grading classification systems are used in oncology, depending on the tumour type and clinical context. At the logical model level, this guide does not restrict the set of supported classification systems.

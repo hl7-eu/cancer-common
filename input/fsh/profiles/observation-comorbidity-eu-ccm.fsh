@@ -5,7 +5,7 @@ Parent: Observation
 Id: observation-comorbidity-eu-ccm
 Title: "Observation: Comorbidities"
 Description: """This informative profile constrains the Observation resource to represent Comorbidities for the purpose of the ECCDM. It is provided as future implementation-oriented content in this publication and is expected to evolve in subsequent iterations of this guide.
-This profiles is adapted from the mCode FHIR Implementation Guide
+This profile is based on the HL7 US mCODE FHIR Implementation Guide and reproduces relevant aspects of its approach within the European HL7 FHIR namespace, without introducing a dependency on the US mCODE Implementation Guide.
 """
 * insert SetFmmandStatusRule ( 0, informative )
 * code = $loinc#75618-9 "Comorbid condition" // SCT#398192003 Co-morbid conditions (finding) in mCode
@@ -26,8 +26,8 @@ This profiles is adapted from the mCode FHIR Implementation Guide
 // We cannot use hasMember because that element does not allow Reference(Condition) or CodeableConcept as a type
 // We cannot use component because that element does not allow References of any type
 // Therefore, we need extensions to record the comorbid conditions
-* extension contains $mcode-related-condition named comorbidConditionPresent 0..*
-* extension contains $mcode-related-condition-absent named comorbidConditionAbsent 0..*
+* extension contains related-condition-eu-ccm named comorbidConditionPresent 0..*
+* extension contains related-condition-absent-eu-ccm named comorbidConditionAbsent 0..*
 
 
 
