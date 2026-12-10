@@ -22,6 +22,13 @@ The **Implementation** section provides implementation-oriented material, includ
 
 The **Artifacts** section contains the generated FHIR artefacts associated with this guide. At this stage, these artefacts should be interpreted in the context of the ongoing implementation work and not as a final normative specification.
 
+Additional information and supporting material are available throughout the guide:
+
+- The [Glossary](glossary.html) page provides detailed definitions of all concepts and attributes.
+- The [Cancer Patient Journey](journey.html) page describes a reference cancer journey used to guide and validate the conceptual model.
+- The [Example of Model Population](journey-data-evolution.html) page provides an illustrative example of how the conceptual and logical models can be instantiated over time.
+- The [Logical Model](logicalmodels.html) page refines the concepts introduced in the Functional section by defining entities, attributes, relationships, and cardinalities.
+
 ### Purpose
 
 This project aims to define a **minimal**, **extensible**, and **non-exhaustive** European cancer data model that is:
