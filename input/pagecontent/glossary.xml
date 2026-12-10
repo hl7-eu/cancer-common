@@ -69,7 +69,7 @@
           <p>Connected with:</p>
           <ul>
             <li>A <em>CancerPatient</em>, which is the Subject</li>
-            <li>One or two <em>CancerStage</em> (it must always have one <em>CancerStage</em> of type Clinical and it may have a <em>CancerStage</em> of type Pathological)</li>
+            <li>One or two <em>CancerStage</em> (it usually has one <em>CancerStage</em> of type Clinical and it may have a <em>CancerStage</em> of type Pathological)</li>
             <li>One or more <em>CancerTreatment</em></li>
             <li>One or more <em>OverallCancerTreatmentResponse</em></li>
             <li>One or more <em>ClinicalCancerProgression</em></li>
@@ -119,7 +119,7 @@
         <td><strong>CancerStage</strong></td>
         <td>
           <p>
-            Represents the stage of the <em>Cancer Condition</em> at the <em>First Diagnosis</em> (<em>CancerConditionAtDiagnosis</em>) and describes the tumour extent. The stage can be Clinical (is based on Imaging) or Pathological (is based on the main Surgery). A <em>CancerConditionAtDiagnosis</em> must always have one <em>CancerStage</em> of type Clinical, which is defined based on <em>Imaging</em>. It may also be associated with a <em>CancerStage</em> of type Pathological, which is defined based on <em>Surgery</em>.
+            Represents the stage of the <em>Cancer Condition</em> at the <em>First Diagnosis</em> (<em>CancerConditionAtDiagnosis</em>) and describes the tumour extent. The stage can be Clinical (is based on Imaging) or Pathological (is based on the main Surgery). A <em>CancerConditionAtDiagnosis</em> usually has one <em>CancerStage</em> of type Clinical, which is defined based on <em>Imaging</em>. It may also be associated with a <em>CancerStage</em> of type Pathological, which is defined based on <em>Surgery</em>.
           </p>
           <p>It <strong>must</strong> have:</p>
           <ul>
@@ -281,9 +281,9 @@
         </td>
       </tr>
 
-      <!-- Last Follow Up --> 
-      <tr id="concept-last-follow-up">
-        <td><strong>Last Follow Up</strong></td>
+      <!-- Follow Up --> 
+      <tr id="concept-follow-up">
+        <td><strong>Follow Up</strong></td>
         <td>
           <p>
             Represents the patient’s health status information collected during the most recent follow-up visit. It has: 

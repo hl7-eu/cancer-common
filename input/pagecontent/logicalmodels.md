@@ -61,7 +61,7 @@ FHIR Logical Model: [StructureDefinition-CancerConditionAtDiagnosis.html](Struct
 #### CancerStage
 
 Represents the stage at first diagnosis and can be clinical or pathological.  
-A clinical stage is always expected and is defined based on imaging evidence. A pathological stage may additionally be recorded, when available, and is defined based on surgical evidence.
+A clinical stage is always expected and is usually defined based on imaging evidence. A pathological stage may additionally be recorded, when available, and is defined based on surgical evidence.
 
 Different staging or grading classification systems are used in oncology, depending on the tumour type and clinical context.  
 At the logical model level, this guide does not restrict the set of supported classification systems.

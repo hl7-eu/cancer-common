@@ -3,7 +3,7 @@ top to bottom direction
 hide methods
 skinparam classAttributeIconSize 0
 
-class "SystemicTreatment1-Example" as SystemicTreatment1 [[Binary-SystemicTreatment1-Example.html]] {
+class "SystemicTreatment1-Example" as SystemicTreatment1 [[StructureDefinition-SystemicTreatment.html#example-1-systemic-treatment-1]] {
   Intent: Definitive
   Type: Chemotherapy
   StartDate: 2019-09-10
@@ -11,9 +11,9 @@ class "SystemicTreatment1-Example" as SystemicTreatment1 [[Binary-SystemicTreatm
   Setting: Alone
 }
 
-class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[Binary-CancerConditionAtDiagnosis1-Example.html]] {}
-class "CancerPatient1-Example" as CancerPatient1 [[Binary-CancerPatient1-Example.html]] {}
-class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[Binary-ClinicalCancerProgression4-Example.html]] {}
+class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
+class "CancerPatient1-Example" as CancerPatient1 [[StructureDefinition-CancerPatient.html#example-1-cancer-patient]] {}
+class "ClinicalCancerProgression4-Example" as ClinicalCancerProgression4 [[StructureDefinition-ClinicalCancerProgression.html#example-4-clinical-cancer-progression-4]] {}
 
 SystemicTreatment1 --> CancerPatient1 : subject
 SystemicTreatment1 --> CancerConditionAtDiagnosis1 : CancerConditionAtDiagnosis
