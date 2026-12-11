@@ -1,34 +1,27 @@
 ### The European Cancer Common Conceptual Model
 
-The European Cancer Common Conceptual Model represents the foundational layer of the European Cancer Common Data Model (ECCDM).
+The European Cancer Common Conceptual Model represents the foundational layer of the European Cancer Common Data Model (ECCDM). It defines a **minimum, extensible, and non-exhaustive set of cancer-related concepts and their relationships**, providing a shared, platform-independent representation of the cancer domain.
 
-It defines a **minimum, extensible, and non-exhaustive set of cancer related concepts and their relationships**, providing a shared, platform independent representation of the cancer domain.
+The conceptual model establishes a **common semantic backbone** that can be consistently reused across different technical representations and standards. It defines *the core cancer concepts* and *how they relate to each other* throughout the cancer journey, independently of implementation and technology choices.
 
-The purpose of the conceptual model is to establish a **common semantic backbone** that can be reused consistently across different technical representations and standards.
+The initial scope focuses on **adult patients with solid tumours** and considers **one cancer condition at a time** to limit modelling complexity and ensure feasibility in early iterations.
 
-It focuses on defining *what the core cancer concepts are* and *how they relate to each other* throughout the cancer journey, independently from implementation and technology choices.
-
-In its initial scope, the conceptual model focuses on **adult patients with solid tumours**, considering **one cancer condition at a time**, in order to limit modelling complexity and ensure feasibility in early iterations.
-
-This conceptual backbone is refined through the [Logical Model](logicalmodels.html).
+The [Logical Model](logicalmodels.html) further refines this conceptual backbone.
 
 ### Overview
 
-At a high level, the European Cancer Common Conceptual Model represents the **cancer journey** of a **Cancer Patient** who may be affected by one or more **Cancer Conditions** over time.
+The European Cancer Common Conceptual Model describes how a **Cancer Patient** is affected by one or more **Cancer Conditions**, and how each condition is characterised at diagnosis, staged, treated, evaluated, and monitored over time.
 
-The model is organised around each individual **Cancer Condition**, which is characterised at diagnosis, staged, treated, evaluated, and followed as it evolves over time.
+The model captures the main elements of a typical cancer journey:
+*	the patient as the subject of care;
+* the diagnosis of one or more cancer conditions;
+* staging assessments associated with each condition;
+*	treatments administered with an explicit intent;
+*	treatment response evaluations based on clinical evidence;
+*	clinical progression of the disease over time;
+*	follow-up information summarising the patient's most recent known status.
 
-The model captures the core structure of a typical cancer journey, including:
-
-- the patient as the subject of care;
-- the diagnosis of one or more cancer conditions;
-- staging assessments associated with each condition;
-- treatments administered with an explicit intent;
-- evaluation of treatment response based on clinical evidence;
-- clinical progression of the disease over time;
-- follow up information summarising the most recent known patient status.
-
-This overview introduces the main building blocks of the model before presenting the complete conceptual representation.
+This overview introduces the main building blocks before presenting the complete conceptual representation.
 
 <div style="text-align:center;">
   <p></p>
@@ -52,15 +45,15 @@ The **CancerPatient** represents the subject of care.
 
 Cancer-related information in the model is organised around the individual **CancerConditions** affecting the patient.
 
-A patient may be affected by **one or more cancer conditions** over time, potentially at different points in their life.
+A patient may develop **one or more cancer conditions** over time, potentially at different stages of their life.
 
-The patient is associated with overall follow up information, including the **Last Follow up**, which captures the most recent known clinical status.
+The patient is also associated with overall follow-up information, including the **Last Follow up**, which captures the most recent known clinical status.
 
 #### CancerConditionAtDiagnosis
 
-A **CancerConditionAtDiagnosis** represents a cancer diagnosis asserted for a patient at a specific point in time and represents the start point of the cancer journey.
+A **CancerConditionAtDiagnosis** represents a cancer diagnosis asserted for a patient at a specific point in time. It marks the starting point of the cancer journey.
 
-It captures key diagnostic characteristics such as body site, histology, grade, and the asserted dates, based on available clinical evidence (e.g. imaging, biopsy).
+It captures key diagnostic characteristics, such as body site, histology, grade, and the asserted dates, based on available clinical evidence (e.g. imaging, biopsy).
 
 Each cancer condition:
 
@@ -68,24 +61,23 @@ Each cancer condition:
 - may be treated by one or more **CancerTreatments**;
 - may evolve over time through **ClinicalCancerProgression**.
 
-Although the model supports multiple cancer conditions for the same patient, each condition is considered independently within the model.
+Although the model supports multiple cancer conditions for the same patient, it considers each condition independently.
 
 #### CancerStage
 
 A **CancerStage** represents the staging assessment associated with a cancer condition.
 
 A stage can be:
+*	**clinical**, based on one or more imaging assessments;
+*	**pathological**, based on surgical procedures.
 
-- **clinical**, defined based on one or more imaging assessments;
-- **pathological**, defined based on surgical procedures.
-
-Multiple stage assessments may be associated with the same cancer condition as new information becomes available.
+New information may lead to multiple stage assessments for the same cancer condition.
 
 #### CancerTreatment
 
-A **CancerTreatment** represents the intervention, or combination of interventions, administered to treat a cancer condition.
+A **CancerTreatment** represents an intervention or combination of interventions administered to treat a cancer condition.
 
-Each treatment is characterised by an explicit **intent** (e.g. curative, palliative) and may be applied alone or in combination with other treatments.
+Each treatment has an explicit **intent** (e.g. curative, palliative) and may be administered alone or in combination with other treatments.
 
 The model distinguishes four main cancer treatment categories:
 
@@ -98,23 +90,23 @@ A cancer condition can be associated with one or more treatments over time.
 
 #### OverallCancerTreatmentResponse
 
-The **OverallCancerTreatmentResponse** represents the evaluation of how a cancer condition responds to treatment.
+The **OverallCancerTreatmentResponse** represents the evaluation of a cancer condition's response to treatment.
 
-Response assessments are based on clinical evidence such as imaging, laboratory tests, or biomarkers and reflect the outcome of a given treatment or treatment phase in relation to the cancer condition.
+Response assessments rely on clinical evidence, such as imaging, laboratory tests, or biomarkers. They reflect the outcome of a given treatment or treatment phase in relation to the cancer condition.
 
 #### ClinicalCancerProgression
 
 **ClinicalCancerProgression** describes how a cancer condition evolves over time.
 
-It captures disease states such as stability, progression, recurrence, or remission, together with the date and the basis of assessment.
+It captures disease states such as stability, progression, recurrence, or remission, together with the assessment date and its basis.
 
-A cancer condition may evolve through **one or more progression events** over time.
+A cancer condition may have **one or more progression events** over time.
 
 #### Follow-up
 
-The **FollowUp** captures the most recent follow up information available for the patient.
+The **FollowUp** captures the most recent follow-up information available for the patient.
 
-It provides a summary view of the latest known clinical status within the context of the overall cancer journey.
+It provides a summary of the patient's latest known clinical status throughout the cancer journey.
 
 ### Detailed Conceptual Model
 
@@ -136,51 +128,43 @@ This section presents the **complete conceptual representation** of the first re
 
 #### Representation Conventions
 
-The representation conventions used in the conceptual diagrams are as follows:
+The conceptual diagrams use the following conventions:
+*	**Black rectangles with rounded corners** represent **Core Model Entities**
+*	**Black rectangles with dotted edges** represent **Attributes**
+*	**Black rectangles** represent possible **Values** of attributes
+*	**Blue shapes** represent **EHR Artefacts** (events and documents). They indicate possible sources of information but are not formally modelled.
 
-- **Black rectangles with rounded corners** represent **Core Model Entities**.
-- **Black rectangles with dotted edges** represent **Attributes**.
-- **Black rectangles** represent possible **Values** of attributes.
-- **Blue shapes** represent **EHR Artefacts** (events and documents), included to indicate possible sources of information but not formally modelled.
-
-Events represent all procedures, encounters, or episodes of care in which a cancer patient participates as subject (e.g. outpatient visits, surgery, imaging examinations, laboratory tests).
+Events represent procedures, encounters, or episodes of care in which a cancer patient participates as the subject (e.g. outpatient visits, surgery, imaging examinations, laboratory tests).
 
 Documents represent medical reports produced during events.
 
-Events and documents are included to reflect real world EHR artefacts and to support traceability of information, while keeping the conceptual model focused on cancer domain concepts rather than on workflow or document management.
+The model includes events and documents to reflect real-world EHR artefacts and support information traceability. However, it remains focused on cancer domain concepts rather than workflow or document management.
 
-#### Cancer Journey and Longitudinal Representation
+The conceptual representation also follows a typical cancer journey. It describes how cancer-related information unfolds over time, from diagnosis through treatment, response evaluation, disease progression, and follow-up.
 
-The conceptual representation is also organised around the notion of a typical cancer journey.
-
-In addition to defining concepts and relationships, the model captures how cancer related information unfolds over time, from diagnosis through treatment, response evaluation, disease progression, and follow up.
-
-A reference [cancer journey](journey.html) and an illustrative [example](journey-data-evolution.html) of model population are provided in the dedicated pages.
+The dedicated pages provide a reference [cancer journey](journey.html) and an illustrative [example](journey-data-evolution.html) of model population.
 
 ### Modelling Assumptions and Design Considerations
 
 The following modelling assumptions apply to the first version of the European Cancer Common Conceptual Model:
-
-- During the discussions, additional concepts were identified but intentionally excluded from the first release of the model. These concepts are documented separately and represent candidate areas for future extensions.
-- The **blue shapes (events and documents)** are not considered core conceptual entities and are therefore not the focus of the model design. They are included because:
-  - they may be available (even if not systematically) in electronic format in EHR systems;
-  - they help understand the **source of information** or the **basis of a clinical decision**.
-- To avoid unnecessary complexity, in the conceptual diagrams the blue shapes are connected only to the main concept or attribute they inform, in order to indicate possible EHR sources.
-- Although the conceptual model supports concurrent cancer conditions, to limit modelling complexity in the initial phase **only one cancer condition at a time is considered**.
+*	Discussions identified additional concepts that were intentionally excluded from the first release. These concepts are documented separately as candidates for future extensions.
+*	The **blue shapes (events and documents)** are not considered core conceptual entities and are therefore not the focus of the model design. They are included because: 
+    *	they may be available in electronic format in EHR systems, even if not systematically;
+    *	they help identify the **source of information** or the **basis of a clinical decision**.
+*	To avoid unnecessary complexity, the conceptual diagrams connect blue shapes only to the main concept or attribute they inform, indicating possible EHR sources. 
+*	Although the conceptual model supports concurrent cancer conditions, the initial phase considers **only one cancer condition at a time** to limit modelling complexity.
 
 ### Temporal Representation
 
-For the first release of the model, all temporal information is explicitly preserved.
+The first release of the model explicitly preserves all temporal information.
 
-Dates are collected for all entities, and new progression records are created for each time point, rather than overwriting existing ones, even when observed values remain unchanged.
+The model collects dates for all entities and creates new progression records for each time point instead of overwriting existing ones, even when the observed values remain unchanged.
 
-This approach ensures correct longitudinal representation of the cancer journey and supports retrospective analyses, research use cases, and temporal reasoning.
+This approach ensures an accurate longitudinal representation of the cancer journey and supports retrospective analyses, research use cases, and temporal reasoning.
 
 ### Concepts Excluded from the First Release
 
-During the working group discussions, additional concepts were identified but intentionally excluded from the first release of the model.
-
-These concepts represent **candidate areas for future extensions**.
+Working group discussions identified additional concepts that were intentionally excluded from the first release. These concepts represent **candidate areas for future extensions**.
 
 Examples include:
 
