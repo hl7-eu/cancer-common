@@ -4,7 +4,7 @@
         <a href="index.html">Home</a>
     </li>
     <li class="dropdown">
-        <a data-toggle="dropdown" href="menu.html" class="dropdown-toggle">Introduction<b class="caret"></b></a>
+        <a data-toggle="dropdown" class="dropdown-toggle">Introduction<b class="caret"></b></a>
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item" href="scope.html">Scope and Content</a>
@@ -21,7 +21,7 @@
         </ul>
     </li>
     <li class="dropdown">
-        <a data-toggle="dropdown" href="menu.html" class="dropdown-toggle">Functional<b class="caret"></b></a>
+        <a data-toggle="dropdown" class="dropdown-toggle">Functional<b class="caret"></b></a>
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item" href="conceptualmodel.html">Conceptual Model</a>
@@ -38,7 +38,7 @@
         </ul>
     </li>
     <li class="dropdown">
-        <a data-toggle="dropdown" href="menu.html" class="dropdown-toggle">Logical<b class="caret"></b></a>
+        <a data-toggle="dropdown" class="dropdown-toggle">Logical<b class="caret"></b></a>
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item" href="logicalmodels.html">Logical Model</a>
@@ -49,7 +49,7 @@
         </ul>
     </li>
     <li class="dropdown">
-        <a data-toggle="dropdown" href="menu.html" class="dropdown-toggle maturity-gray">Implementation<b class="caret"></b></a>
+        <a data-toggle="dropdown" class="dropdown-toggle maturity-gray">Implementation<b class="caret"></b></a>
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item maturity-gray" href="fhirmodelmap.html">Model Map - FHIR</a>
@@ -60,7 +60,7 @@
         </ul>
     </li>
     <li class="dropdown">
-        <a data-toggle="dropdown" href="menu.html" class="dropdown-toggle">About<b class="caret"></b></a>
+        <a data-toggle="dropdown" class="dropdown-toggle">About<b class="caret"></b></a>
         <ul class="dropdown-menu">
             <li>
                 <a class="dropdown-item" href="authors.html">Authors and Contributors</a>
