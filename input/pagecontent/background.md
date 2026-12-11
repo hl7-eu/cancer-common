@@ -8,7 +8,7 @@ At the same time, the concrete data models adopted by individual projects are of
 
 Several European projects and initiatives (e.g. IDEA4RC, PanCareSurPass, FLUTE, etc.), including PHOENIX, the HL7 Europe initiative promoting interoperable cancer data standards and the development of a common European cancer data model, have highlighted the value of identifying a minimum common core of cancer-related information.
 
-Shared datasets such as MEDOC (Minimal Essential Description of Cancer), in particular, demonstrated that a limited and shared set of elements can be defined across institutions and countries, while still supporting meaningful reuse.
+Shared datasets such as MEDOC (Minimal Essential Description of Cancer), in particular, demonstrated that a limited and shared set of elements can be defined across institutions and countries, while still supporting meaningful reuse. Complementary national initiatives, such as OSIRIS, have also contributed relevant experience and requirements.
 
 ### Model-Driven Approach
 
@@ -47,3 +47,9 @@ This scope is intentionally limited and incremental, with the expectation that t
 Finally, ECCDM is informed by existing international specifications, such as the **HL7 US mCODE Implementation Guide**, which provides valuable implementation experience in oncology.
 
 ECCDM, however, addresses European interoperability requirements through a platform-independent, model-driven approach, while remaining open to future alignment and collaboration with international initiatives.
+
+### Project Documentation
+
+The development of the European Cancer Common Data Model has been documented in the HL7 Europe project workspace on Confluence, which collects working materials, discussions, intermediate decisions, and supporting documentation produced during the collaborative modelling process.
+
+This Implementation Guide provides the published representation of the model, while the Confluence space offers additional project context and traceability of the modelling process.
