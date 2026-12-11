@@ -20,6 +20,8 @@ While datasets list which data elements should be collected for a given purpose,
 
 For this reason, ECCDM adopts a model-driven approach, starting from a conceptual representation of the cancer domain and progressing towards a logical model that can be adopted by different technical specifications.
 
+This work takes place within the broader European policy context shaped by the European Health Data Space (EHDS), which establishes a common framework for the access to and secondary use of electronic health data across the European Union. By providing a shared and interoperable representation of cancer-related information, ECCDM contributes to this European framework in the cancer domain.
+
 ### Primary and Secondary Use
 
 The ECCDM initiative explicitly considers both **primary** and **secondary use of cancer data**.
