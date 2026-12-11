@@ -36,7 +36,7 @@ In the European context, this challenge is further amplified by the **coexistenc
 
 OMOP is widely adopted for research and secondary use of data, while HL7 FHIR is increasingly used for data exchange and interoperability. Mapping between these standards is often complex and addressed on a project-by-project basis.
 
-ECCDM addresses this gap by defining a shared **conceptual** and **logical backbone** that can support consistent **mapping** between **different standards'** representations, enabling alignment between HL7 FHIR-based primary data exchange and OMOP-based secondary use.
+ECCDM addresses this need by defining a shared **conceptual** and **logical backbone** that provides a common foundation for representing cancer data in both **HL7 FHIR** and **OMOP** and, as a consequence, facilitates alignment and **mapping** between the two standards.
 
 The initial phase of ECCDM focuses on defining a typical cancer journey, guided by extensive discussions with clinicians during initiatives such as IDEA4RC.
 
