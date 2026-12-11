@@ -81,9 +81,9 @@ Figure 2 provides a simplified overview of the main steps in this journey.
 
 The example follows Mary, whose cancer journey begins with diagnostic investigations leading to the identification and characterisation of a cancer condition.
 
-Following diagnosis, Mary undergoes initial treatment consisting of surgery and radiotherapy. Subsequent clinical assessments establish that the cancer is in complete remission.
+Following diagnosis, Mary undergoes initial treatment consisting of surgery and radiotherapy. Subsequent clinical diagnostic tests establish that the cancer is in complete remission.
 
-During the following visits, complete remission is confirmed. However, a later assessment identifies a loco-regional recurrence, leading to the initiation of a second treatment course based on systemic therapy.
+During the following visits, complete remission is confirmed. However, a later diagnostic test identifies a loco-regional recurrence, leading to the initiation of a second treatment course based on systemic therapy.
 
 Following this treatment, the disease is assessed as being in partial remission. During a subsequent follow-up visit, further disease progression is identified, with metastatic involvement.
 
