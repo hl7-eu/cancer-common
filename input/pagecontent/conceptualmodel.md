@@ -140,8 +140,6 @@ Documents represent medical reports produced during events.
 
 The model includes events and documents to reflect real-world EHR artefacts and support information traceability. However, it remains focused on cancer domain concepts rather than workflow or document management.
 
-The conceptual representation also follows a typical cancer journey. It describes how cancer-related information unfolds over time, from diagnosis through treatment, response evaluation, disease progression, and follow-up.
-
 The dedicated pages provide a reference [cancer journey](journey.html) and an illustrative [example](journey-data-evolution.html) of model population.
 
 ### Modelling Assumptions and Design Considerations
