@@ -1,26 +1,12 @@
-This page provides **logical-level example instances** populated according to the [European Cancer Common Logical Model](logicalmodels.html), following the steps of the [Cancer Patient Journey](journey.html).
+This example illustrates how the European Cancer Common Logical Model can be used to represent the information associated with a patient's cancer journey.
 
-The purpose of this section is to show **how the logical model can be populated over time**, by creating concrete instances of its entities at specific moments of the cancer journey, and by explicitly linking these instances to preserve longitudinal traceability.
+It complements the [Cancer Patient Journey](journey.html) and [Data Evolution](journey-data-evolution.html) pages by providing a concrete representation of the journey at the logical model level, through populated entities, attributes, and relationships.
 
-This page focuses on the **logical level** of the model. It complements:
-* the [Conceptual Model](conceptualmodel.html), which defines the meaning and relationships of cancer concepts;
-* the [Cancer Patient Journey](journey.html), which describes the clinical narrative;
-* the [Data Evolution](journey-data-evolution.html) page, which explains how conceptual entities evolve over time.
+The accompanying Excel file provides the detailed example, showing how logical model instances are created at different stages of the journey and how they are linked to represent the patient's clinical history.
 
-Readers are therefore expected to be familiar with those pages before consulting this section.
+The terminology codes and bindings used in the example, including SNOMED CT, ICD-O-3, and ICD-10, are illustrative only. They are intended to demonstrate possible representations and do not prescribe specific terminology bindings for implementations, which may vary according to local, national, or project requirements.
 
-Compared to the conceptual Data Evolution example, this logical example shows a **more complete population of attributes**, including illustrative terminology codes (e.g. SNOMED CT, ICD-O-3, ICD-10) and additional fields not shown in the conceptual narrative. These codes are provided **for demonstration purposes only**, to illustrate how the logical model can be populated and validated.
-
-In particular, **terminology bindings shown in this page should not be interpreted as mandatory or prescriptive**. Implementations may adopt different coding systems according to local, national, or project‑specific requirements.
-
-**This page shows concrete examples of logical model instances**, highlighting:
-* which logical entities are instantiated at each step;
-* how multiple instances of the same entity type coexist over time;
-* how references between instances are used to preserve consistency and traceability.
-
-The diagrams presented in the following sections use schematic representations based on the Logical Model, and are intended to support implementers in understanding **how the model can be applied in practice**, without prescribing a specific technical implementation.
-
-For ease of consultation and reuse, especially for readers less familiar with FHIR, a complete representation of the example is also available in Excel format ([LogicalModelExample.xlsx](https://github.com/hl7-eu/cancer-common/raw/refs/heads/master/_sources/LogicalModelExample_v2.xlsx)).
+[Download the Logical Model Example](https://github.com/hl7-eu/cancer-common/raw/refs/heads/master/_sources/LogicalModelExample_v2.xlsx).
 
 <div style="overflow-x:auto; text-align:center;">
   <p></p>
@@ -34,20 +20,28 @@ For ease of consultation and reuse, especially for readers less familiar with FH
 </div>
 
 ### Diagnosis + First Treatment (Date 0 - 3)
-This section instantiates the logical entities required to represent diagnosis and the initial treatment phase. The example includes instances of CancerPatient, CancerConditionAtDiagnosis, Imaging, CancerStage (clinical and pathological), Surgery and Radiotherapy.
 
-In this logical example, attributes are populated in greater detail than in the conceptual Data Evolution narrative. For instance, tumour histology and primary site are represented using ICD‑O‑3 codes, and imaging and treatment types are illustrated using SNOMED CT codes.
+The initial phase of the example illustrates how the diagnosis and first treatment of a cancer condition are represented using the logical model.
 
-These coded values are provided for demonstration purposes, to show how the logical model can be concretely populated, and do not represent mandatory bindings.
+The logical representation includes the following entities:
 
-For **CancerStage**, the staging assessment is represented using the *stageValue* element, expressed as a code / value pair. In this example, TNM staging is used and, accordingly, the stage is represented through multiple *stageValue* entries corresponding to T, N, and M,
-while *classificationType* is populated to explicitly indicate the TNM framework.
+- **CancerPatient** and **CancerConditionAtDiagnosis**, representing the patient and the diagnosed cancer condition.
+- **Imaging**, documenting the diagnostic investigations supporting the characterisation of the cancer.
+- **CancerStage**, representing the clinical stage established during the diagnostic phase.
+- A second **CancerStage** instance, representing the pathological stage established following surgery.
+- **Surgery** and **Radiotherapy**, representing the initial treatment procedures.
 
-For the purpose of this example, *classificationType* is populated using its *text* element only. Staging values are represented using the *text* field of *stageValue.code* and *stageValue.value* (e.g. T category / T2, N category / N1, M category / M0). This choice reflects the fact that defining complete and context‑specific terminology bindings for staging values (especially for TNM) is non‑trivial and out of scope for this guide.
+The example uses terminology codes to illustrate how coded information can be represented. For instance, ICD-O-3 is used for tumour histology and primary site, while SNOMED CT codes illustrate imaging and treatment types. These codes are examples only and do not prescribe terminology bindings for implementations.
 
-In real implementations, *classificationType*, *stageValue.code* and *stageValue.value* are expected to be populated using appropriate coded representations, according to the terminology policies adopted in a given national or project‑specific context.
+#### Representing Cancer Stage
 
-This section therefore illustrates how the logical model can represent both simple and composite staging systems, while preserving explicit semantics, traceability to clinical evidence, and longitudinal consistency.
+The **CancerStage** entity supports the representation of different staging and grading systems. Its `stageValue` attribute allows one or more staging components to be recorded, while `classificationType` can identify the classification system being used.
+
+For example, the TNM system is represented through multiple `stageValue` entries, corresponding to the T, N, and M components. In this case, `classificationType` is populated to indicate that the TNM classification is being used.
+
+In this illustrative example, the values are represented using the `text` elements of the corresponding attributes (e.g. `classificationType.text`, `stageValue.code.text`, and `stageValue.value.text`). This simplified representation demonstrates the structure of the model without defining the complete terminology bindings required for TNM. Implementations should use appropriate coded representations according to their terminology requirements.
+
+The distinction between clinical and pathological staging is also illustrated through separate **CancerStage** instances, preserving the context in which each assessment was established.
 
 <div style="text-align:center;">
   <p></p>
@@ -59,12 +53,16 @@ This section therefore illustrates how the logical model can represent both simp
 </div>
 
 ### Evidence + Overall Cancer Treatment Response (Complete Remission) (Date 4)
-This section shows the first post-treatment assessment at the logical level. New instances are created for:
-* OverallCancerTreatmentResponse, capturing the response category and assessment date;
-* ClinicalCancerProgression, recording the disease status asserted at the same time point;
-* FollowUp, capturing vital status and evidence of disease for the patient.
 
-In this example, the response and disease status are recorded as Complete Remission, with the follow-up date aligned to the same assessment moment.
+At Date 4, the logical representation introduces three distinct entities to capture complementary aspects of the follow-up assessment:
+
+- **OverallCancerTreatmentResponse**, representing the response of the cancer condition to the treatments administered so far. In this example, `treatmentResponseType` is populated with *Complete Remission*.
+- **ClinicalCancerProgression**, representing the disease status at the time of assessment. Here, `diseaseStatus` is populated with *Complete Remission*, while `extentType` is left unpopulated.
+- **FollowUp**, representing the patient's status. In this example, `vitalStatus` is *Alive* and `evidenceOfDisease` is *No*.
+
+The **OverallCancerTreatmentResponse** and **ClinicalCancerProgression** instances are associated with **CancerConditionAtDiagnosis1**, while the **FollowUp** instance is associated with **CancerPatient1**.
+
+This example illustrates the distinction between treatment response, disease status, and patient status. Although these aspects may be assessed during the same visit, they represent different information and are therefore captured through separate entities.
 
 <div style="text-align:center;">
   <p></p>
@@ -76,9 +74,12 @@ In this example, the response and disease status are recorded as Complete Remiss
 </div>
 
 ### Evidence + Follow-up Visits (Complete Remission) (Date 5)
-This section represents a follow-up visit where the previously recorded remission status is confirmed. Even when no clinical change is observed, the logical model captures the follow-up as a distinct event by creating:
-* a new ClinicalCancerProgression instance (confirmation of disease status),
-* a new FollowUp instance (patient status at this date).
+
+At Date 5, a new **ClinicalCancerProgression** instance (**ClinicalCancerProgression2**) and a new **FollowUp** instance (**FollowUp2**) are created to represent the follow-up assessment.
+
+Both instances are linked respectively to **CancerConditionAtDiagnosis1** and **CancerPatient1**, preserving the distinction between disease status and patient status.
+
+Although the clinical outcome is unchanged from the previous assessment, new instances are created to represent the information recorded at this follow-up visit.
 
 <div style="text-align:center;">
   <p></p>
@@ -90,7 +91,12 @@ This section represents a follow-up visit where the previously recorded remissio
 </div>
 
 ### Evidence + Follow-up Visits (Complete Remission) (Date 6) 
-This section represents an additional follow-up visit confirming the same disease status. New instances of ClinicalCancerProgression and FollowUp are created to preserve temporal traceability across repeated assessments.
+
+At Date 6, a new **ClinicalCancerProgression** instance (**ClinicalCancerProgression3**) and a new **FollowUp** instance (**FollowUp3**) are created to represent the follow-up assessment.
+
+Both instances are linked respectively to **CancerConditionAtDiagnosis1** and **CancerPatient1**, preserving the distinction between disease status and patient status.
+
+Although the clinical outcome remains unchanged, these new instances document the assessment performed on 2019-05-30, preserving the chronological history of the patient's follow-up visits.
 
 <div style="text-align:center;">
   <p></p>
@@ -102,9 +108,12 @@ This section represents an additional follow-up visit confirming the same diseas
 </div>
 
 ### Evidence + Follow-up Visits (Disease Evolution - Recurrence) (Date 7) 
-This section represents a disease evolution event identified during follow-up. A new ClinicalCancerProgression instance records Recurrence and the associated extent information. In this example, loco-regional extent is captured and a loco-regional site is provided using an illustrative ICD-O-3 code.
 
-A corresponding FollowUp instance records that the patient is alive with evidence of disease at the same time point.
+At Date 7, a new **ClinicalCancerProgression** instance (**ClinicalCancerProgression4**) is created to represent the disease recurrence. It records the recurrence as loco-regional, while remaining associated with **CancerConditionAtDiagnosis1**.
+
+In parallel, a new **FollowUp** instance (**FollowUp4**) is created and linked to **CancerPatient1**, capturing the patient's status at the same visit.
+
+The example also illustrates the use of an ICD-O-3 code to represent the anatomical site associated with the recurrence.
 
 <div style="text-align:center;">
   <p></p>
@@ -116,9 +125,18 @@ A corresponding FollowUp instance records that the patient is alive with evidenc
 </div>
 
 ### Second Treatment (Date 8 - 9)
-This section represents a new treatment episode initiated following the documented recurrence. A SystemicTreatment instance captures treatment intent, type, and timing, and is explicitly linked to the ClinicalCancerProgression instance representing the recurrence that motivated the treatment.
 
-In this example, the systemic treatment type is illustrated using a SNOMED CT procedure code.
+Between Date 8 and Date 9, a new **SystemicTreatment** instance (**SystemicTreatment1**) is created to represent the second treatment course.
+
+The instance captures the treatment type, intent, and duration. In this example, a SNOMED CT code is used to illustrate the representation of the systemic treatment type.
+
+**SystemicTreatment1** is linked to:
+
+- **CancerPatient1**, identifying the patient receiving the treatment;
+- **CancerConditionAtDiagnosis1**, identifying the cancer condition being treated;
+- **ClinicalCancerProgression4**, linking the treatment to the disease recurrence that prompted it.
+
+This last relationship illustrates how the logical model can preserve the clinical context in which a treatment was initiated.
 
 <div style="text-align:center;">
   <p></p>
@@ -130,9 +148,16 @@ In this example, the systemic treatment type is illustrated using a SNOMED CT pr
 </div>
 
 ### Evidence + Follow-up Visit (Partial Remission) (Date 10)
-This section represents the assessment performed after the systemic treatment course. A new OverallCancerTreatmentResponse instance records the response evaluation and explicitly references the previous recurrence context.
 
-A new ClinicalCancerProgression instance captures the updated disease status (Partial Remission) and associated extent information. A new FollowUp instance records patient status at the same follow-up date.
+At Date 10, three new instances are created to represent the follow-up assessment after the second treatment course:
+
+- **OverallCancerTreatmentResponse** (**OverallCancerTreatmentResponse2**), representing the response to the systemic treatment, assessed as Partial Remission.
+- **ClinicalCancerProgression** (**ClinicalCancerProgression5**), representing the current disease status, also assessed as Partial Remission.
+- **FollowUp** (**FollowUp5**), representing the patient's status at this visit.
+
+**OverallCancerTreatmentResponse2** is linked to **CancerConditionAtDiagnosis1** and explicitly refers to **ClinicalCancerProgression4**, which represents the recurrence preceding the second treatment course. This relationship associates the treatment response with the disease state that prompted the treatment.
+
+The three instances capture complementary aspects of the assessment while preserving the distinction between treatment response, disease status, and patient status.
 
 <div style="text-align:center;">
   <p></p>
@@ -144,9 +169,12 @@ A new ClinicalCancerProgression instance captures the updated disease status (Pa
 </div>
 
 ### Evidence + Follow-up Visit (Progression) (Date 11)
-This section represents a further disease evolution event. A new ClinicalCancerProgression instance records Progression and metastatic extent, with an illustrative metastatic site code provided in this example.
 
-A corresponding FollowUp instance records that the patient remains alive with evidence of disease at the same time point.
+At Date 11, a new **ClinicalCancerProgression** instance (**ClinicalCancerProgression6**) is created to represent further disease progression, with metastatic involvement. It remains linked to **CancerConditionAtDiagnosis1**, preserving the association with the original cancer condition.
+
+In parallel, a new **FollowUp** instance (**FollowUp6**) is created and linked to **CancerPatient1**, capturing the patient's status at the same visit.
+
+The example also illustrates the use of an ICD-O-3 code to represent the anatomical site of metastatic involvement.
 
 <div style="text-align:center;">
   <p></p>
@@ -158,9 +186,14 @@ A corresponding FollowUp instance records that the patient remains alive with ev
 </div>
 
 ### Patient's Death (Date 12)
-This final section records the patient outcome. A new FollowUp instance captures vital status as Dead, the date of death, and (when available) the cause of death.
 
-In this example, the cause of death is illustrated using an ICD-10 code.
+At Date 12, a new **FollowUp** instance (**FollowUp7**) is created and linked to **CancerPatient1** to record the patient's death.
+
+The instance captures the patient's vital status, death date, and cause of death, if available. An ICD-10 code is used in this example to illustrate how the cause of death can be represented.
+
+No new **ClinicalCancerProgression** instance is created at this stage, as death represents a patient-level outcome rather than a further assessment of disease status.
+
+This distinction preserves the separation between the evolution of the cancer condition and the patient's final outcome.
 
 <div style="text-align:center;">
   <p></p>
