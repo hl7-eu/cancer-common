@@ -1,5 +1,5 @@
  @startuml
-title Cancer data evolution – Diagnosis + First Treatment (Date 0 - 4)
+title Cancer data evolution – Diagnosis + First Treatment (Date 0 - 3)
 
 skinparam class {
   BackgroundColor White

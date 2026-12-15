@@ -8,7 +8,7 @@ At the same time, the concrete data models adopted by individual projects are of
 
 Several European projects and initiatives (e.g. IDEA4RC, PanCareSurPass, FLUTE, etc.), including PHOENIX, the HL7 Europe initiative promoting interoperable cancer data standards and the development of a common European cancer data model, have highlighted the value of identifying a minimum common core of cancer-related information.
 
-Shared datasets such as MEDOC (Minimal Essential Description of Cancer), in particular, demonstrated that a limited and shared set of elements can be defined across institutions and countries, while still supporting meaningful reuse.
+Shared datasets such as MEDOC (Minimal Essential Description of Cancer), in particular, demonstrated that a limited and shared set of elements can be defined across institutions and countries, while still supporting meaningful reuse. Complementary national initiatives, such as OSIRIS, have also contributed relevant experience and requirements.
 
 ### Model-Driven Approach
 
@@ -19,6 +19,8 @@ A key motivation for ECCDM is the recognition that **defining datasets alone is 
 While datasets list which data elements should be collected for a given purpose, a **data model** provides a **structured representation** of **concepts**, **relationships**, and **temporal aspects** that are essential to consistently reconstruct and interpret a cancer history over time.
 
 For this reason, ECCDM adopts a model-driven approach, starting from a conceptual representation of the cancer domain and progressing towards a logical model that can be adopted by different technical specifications.
+
+This work takes place within the broader European policy context shaped by the European Health Data Space (EHDS), which establishes a common framework for the access to and secondary use of electronic health data across the European Union. By providing a shared and interoperable representation of cancer-related information, ECCDM contributes to this European framework in the cancer domain.
 
 ### Primary and Secondary Use
 
@@ -34,7 +36,7 @@ In the European context, this challenge is further amplified by the **coexistenc
 
 OMOP is widely adopted for research and secondary use of data, while HL7 FHIR is increasingly used for data exchange and interoperability. Mapping between these standards is often complex and addressed on a project-by-project basis.
 
-ECCDM addresses this gap by defining a shared **conceptual** and **logical backbone** that can support consistent **mapping** between **different standards'** representations, enabling alignment between HL7 FHIR-based primary data exchange and OMOP-based secondary use.
+ECCDM addresses this need by defining a shared **conceptual** and **logical backbone** that provides a common foundation for representing cancer data in both **HL7 FHIR** and **OMOP** and, as a consequence, facilitates alignment and **mapping** between the two standards.
 
 The initial phase of ECCDM focuses on defining a typical cancer journey, guided by extensive discussions with clinicians during initiatives such as IDEA4RC.
 
@@ -45,3 +47,9 @@ This scope is intentionally limited and incremental, with the expectation that t
 Finally, ECCDM is informed by existing international specifications, such as the **HL7 US mCODE Implementation Guide**, which provides valuable implementation experience in oncology.
 
 ECCDM, however, addresses European interoperability requirements through a platform-independent, model-driven approach, while remaining open to future alignment and collaboration with international initiatives.
+
+### Project Documentation
+
+The development of the European Cancer Common Data Model has been documented in the HL7 Europe project workspace on Confluence, which collects working materials, discussions, intermediate decisions, and supporting documentation produced during the collaborative modelling process.
+
+This Implementation Guide provides the published representation of the model, while the Confluence space offers additional project context and traceability of the modelling process.

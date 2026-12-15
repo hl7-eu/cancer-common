@@ -1,14 +1,29 @@
-This page illustrates how the entities and relationships defined in the conceptual model are instantiated and evolve over time along the cancer journey.
+This page illustrates how the entities and relationships defined in the [European Cancer Common Conceptual Model](conceptualmodel.html) are instantiated and evolve over time along a cancer journey.
 
-The purpose of this page is to show how the cancer journey is represented through the creation of multiple progression records of core concepts at different moments in time, and how these records are linked to each other to support a faithful reconstruction of the patient’s cancer history. The focus is therefore on temporal evolution and traceability, rather than on exhaustively describing all possible data elements.
+The purpose of this page is to show how the cancer journey is represented through the creation of multiple records of core concepts at different moments in time, and how these records are linked to support a faithful reconstruction of the patient's cancer history. The focus is therefore on **temporal evolution and traceability**, rather than on exhaustively describing all possible data elements.
 
-In this representation, **concepts are not updated or overwritten**. Each clinically relevant moment is captured through the creation of a new record reflecting the state of the disease, the patient, or a treatment at that specific point in time. This modeling approach enables a clear and unambiguous longitudinal interpretation of cancer data, supporting both care continuity and secondary use.
+In this representation, **previously instantiated records are not updated or overwritten** to reflect subsequent clinical assessments. Instead, each clinically relevant moment is captured through the creation of a new record reflecting the state of the disease, the patient, or a treatment at that specific point in time. This approach preserves the history of clinical assessments and supports both care continuity and secondary use.
 
-The clinical context and sequencing of events underpinning this data evolution are described in the [Cancer Patient Journey](journey.html) page.
+The temporal dimension is essential to this representation. Evidence, assessments, disease status, and treatments are associated with the dates or periods relevant to the corresponding clinical events. A cancer journey may therefore involve multiple records created at different moments, including records that describe an unchanged disease status during successive follow-up visits.
 
-To correctly interpret the content of this page, readers should therefore be familiar with the pages describing the [Conceptual Model](conceptualmodel.html) and the [Cancer Patient Journey](journey.html), which define the concepts and the narrative framework within which data evolve.
+The clinical context and sequencing of events underlying this data evolution are described in the [Cancer Patient Journey](journey.html) page. The concepts and relationships used in this representation are defined in the [Conceptual Model](conceptualmodel.html).
 
-The following sections show how entities and relationships are instantiated at selected key moments of the cancer journey, using schematic representations based on the conceptual model to highlight temporal consistency and traceability.
+The following sections illustrate how entities and relationships are instantiated at selected key moments of the cancer journey, using schematic representations based on the conceptual model to highlight temporal consistency and traceability.
+
+### Temporal Evolution and Traceability
+
+A cancer journey is inherently temporal. Clinical evidence, assessments, treatments, and patient outcomes occur at specific moments or over defined periods. Capturing their temporal context is therefore essential to reconstructing the evolution of the cancer condition and the patient's status.
+
+The example illustrates several aspects of this temporal evolution:
+
+- **New records for successive assessments:** each clinically relevant assessment is represented by a new record, even when the disease status remains unchanged. For example, successive follow-up visits confirming complete remission result in distinct `ClinicalCancerProgression` and `FollowUp` records.
+- **Distinct records for different types of information:** treatment response, disease status, and patient status are represented separately, even when they are assessed during the same follow-up visit.
+- **Treatment periods:** treatments are represented as records with their own temporal information, such as start and end dates, rather than as instantaneous events.
+- **Relationships across time:** records are linked to the relevant cancer condition, patient, clinical evidence, or previous disease progression, preserving the context in which assessments and treatment decisions occur.
+
+As a result, the coexistence of multiple records does not necessarily indicate a change in the patient's clinical condition. It may also reflect successive assessments documenting the same status at different moments in time.
+
+The following timeline provides an overview of the main moments and phases illustrated in this example.
 
 <div style="overflow-x:auto; text-align:center;">
   <p></p>
@@ -23,272 +38,276 @@ The following sections show how entities and relationships are instantiated at s
 
 ### Diagnosis + First Treatment (Date 0 - 3)
 
-This first step illustrates the initial instantiation of cancer-related entities at the time of diagnosis and during the first treatment episode. It corresponds to the “Diagnosis + First Treatment” phase described in the Cancer Patient Journey narrative.
+This first phase illustrates the initial instantiation of cancer-related entities at the time of diagnosis and during the first treatment episode.
 
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution1.svg %}
-    <figcaption><strong>Figure 1 Data evolution: Diagnosis + First Treatment (Date 0 - 4)</strong></figcaption>    
-</figure>
+    <figure>
+      {% include CancerDataEvolution1.svg %}
+      <figcaption><strong>Figure 1 Data evolution: Diagnosis + First Treatment (Date 0 - 3)</strong></figcaption>    
+    </figure>
   <p></p>
  </div>
 
 #### Date 0 – Cancer Condition Diagnosis
 
-At **Date 0 (2018-05-01)**, the cancer journey formally begins with the instantiation of the entities representing the diagnostic state of the patient.
-At this point, a **CancerConditionAtDiagnosis** record (**CancerConditionAtDiagnosis1**) is created to capture the information related to the cancer diagnosis, including tumour characteristics such as tumour grade, histology behaviour and body site. In line with the conceptual model, the CancerConditionAtDiagnosis entity supports the presence of multiple diagnostic dates, reflecting the fact that the diagnostic process may span different clinical events, including diagnostic visits, biopsies, laboratory reports, and imaging examinations.
+At **Date 0 (2018-05-01)**, a **CancerConditionAtDiagnosis** record (**CancerConditionAtDiagnosis1**) is created to capture information related to the cancer diagnosis, including tumour characteristics such as tumour grade, histology behaviour, and body site.
 
-In this illustrative example, the **imaging date is used as the reference Date 0**, corresponding to an MRI examination performed on **2018-05-01**. This choice is purely exemplary and reflects the fact that, in this specific scenario, imaging represents the key element that triggered the diagnostic assessment.
+In line with the conceptual model, the CancerConditionAtDiagnosis entity supports multiple diagnostic dates, reflecting the fact that the diagnostic process may span different clinical events, including diagnostic visits, biopsies, laboratory reports, and imaging examinations.
 
-Contextually, a **CancerPatient** record (**CancerPatient1**) is instantiated to represent the patient, capturing demographic information and comorbidities at diagnosis.
+In this illustrative example, the **imaging date is used as the reference Date 0**, corresponding to an MRI examination performed on **2018-05-01**. This choice is specific to this scenario, in which imaging represents the key element that triggered the diagnostic assessment.
 
-To represent the diagnostic evidence, an **Imaging** record (**Imaging1**) is created, describing the MRI examination performed at Date 0. This imaging record represents the clinical evidence on which the clinical staging assessment is based.
+A **CancerPatient** record (**CancerPatient1**) is also instantiated to represent the patient, capturing demographic information and comorbidities at diagnosis.
 
-Based on this imaging evidence, a **CancerStage** record (**CancerStage1**) is instantiated to represent the **clinical stage** of the disease. In this example, the clinical stage is defined as:
-*	type = Clinical,
-*	classificationType = TNM,
-*	value = T2, N0, M0.
+The diagnostic evidence is represented through an **Imaging** record (**Imaging1**), describing the MRI examination performed at Date 0. Based on this evidence, a **CancerStage** record (**CancerStage1**) is created to represent the clinical stage of the disease:
 
-The CancerStage record (**CancerStage1**) is explicitly linked to the Imaging record (**Imaging1**) through which it was defined, ensuring traceability between the staging assessment and the underlying diagnostic evidence. This explicit relationship preserves information on how and on the basis of which evidence the clinical stage was determined.
+- `type` = Clinical
+- `classificationType` = TNM
+- `value` = T2, N0, M0
 
-At the end of Date 0, the CancerConditionAtDiagnosis, CancerPatient, Imaging evidence, and clinical CancerStage are all instantiated as separate but interrelated entities, each reflecting the state of knowledge available at the time of diagnosis and forming the starting point for the subsequent evolution of the cancer journey.
+The CancerStage record (**CancerStage1**) is explicitly linked to the Imaging record (**Imaging1**), ensuring traceability between the staging assessment and the underlying diagnostic evidence.
+
+At the end of Date 0, the CancerConditionAtDiagnosis, CancerPatient, Imaging, and clinical CancerStage records are instantiated as separate but interrelated entities, forming the basis for the subsequent evolution of the cancer journey.
+
 
 #### Date 1 – Surgical Treatment and Pathological Staging
 
-At **Date 1** (**2018-06-12**), the patient undergoes a surgical procedure with definitive intent. A **Surgery** record (**Surgery1**) is created to represent this treatment event, linked to both the **CancerPatient1** (as subject) and the **CancerConditionAtDiagnosis1** (as treatment target).
+At **Date 1 (2018-06-12)**, the patient undergoes a surgical procedure with definitive intent. A **Surgery** record (**Surgery1**) is created to represent this treatment event, linked to both **CancerPatient1** (as subject) and **CancerConditionAtDiagnosis1** (as treatment target).
 
-Following surgery, new pathological evidence becomes available. Instead of updating the existing clinical stage, a **new CancerStage record** (**CancerStage2**) is created to represent the pathological staging. This second stage is characterised by:
-*	type = Pathological,
-*	classificationType = TNM,
-*	value = T2, N1, M0.
+Following surgery, new pathological evidence becomes available. Instead of updating the existing clinical stage, a **new CancerStage record** (**CancerStage2**) is created to represent the pathological staging:
 
-The pathological stage (**CancerStage2**) is explicitly linked to the surgical procedure (**Surgery1**) through which it was defined, while still referring to the same CancerConditionAtDiagnosis (**CancerConditionAtDiagnosis1**). The coexistence of clinical and pathological stages highlights the temporal nature of staging and preserves traceability of how staging information evolves over time.
+- `type` = Pathological
+- `classificationType` = TNM
+- `value` = T2, N1, M0
+
+The pathological stage (**CancerStage2**) is explicitly linked to the surgical procedure (**Surgery1**) through which it was defined, while still referring to the same **CancerConditionAtDiagnosis1**.
+
+The coexistence of clinical and pathological stages preserves the distinction between the two assessments and provides traceability to the evidence on which each was based.
 
 #### Date 2–3 – Radiotherapy Course
 
-Between **Date 2** (**2018-09-10**) and **Date 3** (**2018-10-12**), the patient receives a course of radiotherapy with definitive intent, in a postoperative (adjuvant) setting.
+Between **Date 2 (2018-09-10)** and **Date 3 (2018-10-12)**, the patient receives a course of radiotherapy with definitive intent, in a postoperative (adjuvant) setting.
 
 This treatment is represented by a **Radiotherapy** record (**Radiotherapy1**), capturing:
-*	start and end dates,
-*	treatment intent,
-*	target body site.
 
-The radiotherapy record (**Radiotherapy1**) is linked to the **CancerPatient1** as subject and to the **CancerConditionAtDiagnosis1** as treatment target. No existing entities are modified; instead, the treatment event is modeled as a new record associated with the condition previously diagnosed and staged.
+- start and end dates;
+- treatment intent;
+- target body site.
+
+The Radiotherapy record (**Radiotherapy1**) is linked to **CancerPatient1** as subject and to **CancerConditionAtDiagnosis1** as treatment target. Its temporal information represents the treatment course as a period rather than as an instantaneous event.
 
 ### Evidence + Overall Treatment Response (Complete Remission) (Date 4)
 
 This second step represents the first **post treatment assessment** of the cancer journey and corresponds to the evaluation of the overall treatment response following the completion of the initial treatment course.
 
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution2.svg %}
-    <figcaption><strong>Figure 2 Data evolution: Evidence + Overall Treatment Response (Complete Remission) (Date 4)</strong></figcaption>
-</figure>
+    <figure>
+      {% include CancerDataEvolution2.svg %}
+      <figcaption><strong>Figure 2 Data evolution: Evidence + Overall Treatment Response (Complete Remission) (Date 4)</strong></figcaption>
+    </figure>
   <p></p>
 </div>
 
 #### Date 4 – Evidence, Overall Treatment Response and Disease Status Assessment
 
-At **Date 4** (**2018-10-30**), after the completion of surgery and radiotherapy, new clinical evidence becomes available and a follow up visit takes place. This visit represents the first structured assessment of the response to the initial treatment strategy.
+At **Date 4 (2018-10-30)**, following the completion of surgery and radiotherapy, the patient undergoes a follow-up visit during which the response to the initial treatment strategy and the current disease status are assessed.
 
-At this point, an **OverallCancerTreatmentResponse** record (**OverallCancerTreatmentResponse1**) is instantiated to capture the evaluation of how the cancer condition has responded to the treatments administered so far. In this example, the overall treatment response is assessed as:
-*	treatmentResponseType = Complete Remission,
-*	date = 2018-10-30.
+An **OverallCancerTreatmentResponse** record (**OverallCancerTreatmentResponse1**) is created to capture the response of the cancer condition to the treatments administered so far. In this example, the overall treatment response is assessed as:
 
-The OverallCancerTreatmentResponse record is explicitly linked to the **CancerConditionAtDiagnosis** (**CancerConditionAtDiagnosis1**), ensuring that the response assessment is clearly associated with the condition that has been treated.
+- `treatmentResponseType` = Complete Remission
+- `date` = 2018-10-30
 
-Based on this treatment response evaluation, clinicians subsequently assess the current status of the disease. This assessment is captured through the instantiation of a **ClinicalCancerProgression** record (**ClinicalCancerProgression1**), which represents the disease status at Date 4. In this case, the disease status is recorded as:
-*	diseaseStatus = Complete Remission,
-*	extentType = Null,
-*	assertedDate = 2018-10-30.
+The OverallCancerTreatmentResponse record is linked to **CancerConditionAtDiagnosis1**, associating the response assessment with the cancer condition being treated.
 
-The ClinicalCancerProgression record (**ClinicalCancerProgression1**) is linked to the same **CancerConditionAtDiagnosis1**, reflecting the evolution of the disease over time without overwriting previous information. This explicit separation between treatment response evaluation and disease status allows the model to preserve the clinical reasoning process and to distinguish between response assessment and disease state assertion.
+The current disease status is also recorded through a new **ClinicalCancerProgression** record (**ClinicalCancerProgression1**). In this example, the disease status is assessed as:
 
-In parallel, the patient’s status is assessed and recorded through the instantiation of a **FollowUp** record (**FollowUp1**). At Date 4, the patient is:
-*	alive,
-*	with no evidence of disease,
-*	date = 2018-10-30.
+- `diseaseStatus` = Complete Remission
+- `extentType` = Null
+- `assertedDate` = 2018-10-30
 
-The FollowUp record (**FollowUp1**) is linked to the **CancerPatient** (**CancerPatient1**) and captures the patient centred outcome of the follow up visit.
+This record is linked to the same **CancerConditionAtDiagnosis1**. Keeping the treatment response and the disease status in separate records preserves the distinction between the evaluation of treatment effectiveness and the assessment of the current state of the disease.
 
-At the end of Date 4, the cancer journey includes newly instantiated entities representing the **overall treatment response**, the **current disease status**, and the **patient’s vital and disease related status**, all temporally aligned to the same follow up visit. Together, these entities document the transition from active treatment to a remission state and establish the baseline for subsequent monitoring and follow up assessments.
+In parallel, the patient's status is captured through a new **FollowUp** record (**FollowUp1**), linked to **CancerPatient1**. At Date 4, the patient is documented as:
+
+- `vitalStatus` = Alive
+- `evidenceOfDisease` = No
+- `date` = 2018-10-30
+
+At the end of Date 4, three new records capture complementary aspects of the follow-up assessment: the overall treatment response, the current disease status, and the patient's status. Together, they document the outcome of the initial treatment course and provide a reference point for subsequent follow-up visits.
 
 ### Evidence + Follow-up Visits (Complete Remission) (Date 5 - 6)
 
-This step illustrates subsequent follow up visits occurring after the initial assessment of complete remission. From a clinical perspective, the outcome remains unchanged and complete remission is confirmed at each visit.
+This phase illustrates two subsequent follow-up visits after the initial assessment of complete remission. At both visits, the disease status remains unchanged and complete remission is confirmed.
 
-However, from a data modeling perspective, each follow up visit represents a distinct clinical event that must be explicitly captured. For this reason, even in the absence of changes in disease status or patient outcome, **new records** of **ClinicalCancerProgression** and **FollowUp** are created at each follow up visit. This approach ensures that all follow up assessments are temporally traceable and that the longitudinal evolution of the cancer journey is faithfully represented over time.
-
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution3.svg %}
-    <figcaption><strong>Figure 3 Data evolution: Evidence + Follow-up Visits (Complete Remission) (Date 5 - 6)</strong></figcaption>
-</figure>
+    <figure>
+      {% include CancerDataEvolution3.svg %}
+      <figcaption><strong>Figure 3 Data evolution: Evidence + Follow-up Visits (Complete Remission) (Date 5 - 6)</strong></figcaption>
+    </figure>
   <p></p>
 </div>
 
 #### Date 5 – Evidence and Follow up Visit (Complete Remission)
 
-At **Date 5** (**2019-02-28**), after additional diagnostic tests, the patient undergoes a follow up visit aimed at monitoring disease status in the absence of active treatment.
+At **Date 5 (2019-02-28)**, following additional diagnostic tests, the patient undergoes a follow-up visit to monitor the disease status in the absence of active treatment.
 
-At this time point, clinicians confirm the previously observed disease status. A new **ClinicalCancerProgression** record (**ClinicalCancerProgression2**) is instantiated to represent the disease assessment at this follow up visit. In this example, the disease status remains:
-*	diseaseStatus = Complete Remission,
-*	extentType = Null,
-*	assertedDate = 2019-02-28.
+A new **ClinicalCancerProgression** record (**ClinicalCancerProgression2**) is created to document the assessment at this visit. The disease status remains:
 
-Although the disease status does not change compared to the previous assessment, a **new record** is created to explicitly capture the confirmation of complete remission at this specific moment in time. The record is linked to the same **CancerConditionAtDiagnosis** (**CancerConditionAtDiagnosis1**), preserving continuity while maintaining temporal specificity.
+- `diseaseStatus` = Complete Remission
+- `extentType` = Null
+- `assertedDate` = 2019-02-28
 
-In parallel, a new **FollowUp** record (**FollowUp2**) is instantiated to record the patient’s status at Date 5. The patient is documented as:
-*	vitalStatus = Alive,
-*	evidenceOfDisease = No,
-*	date = 2019 02 28.
+The record is linked to **CancerConditionAtDiagnosis1**, preserving the association with the same cancer condition.
 
-The FollowUp record (**FollowUp2**) is associated with the **CancerPatient1** and reflects the patient centred outcome of the follow up visit.
+In parallel, a new **FollowUp** record (**FollowUp2**) is created and linked to **CancerPatient1** to capture the patient's status at this visit:
+
+- `vitalStatus` = Alive
+- `evidenceOfDisease` = No
+- `date` = 2019-02-28
+
 
 #### Date 6 – Evidence and Follow up Visit (Complete Remission)
 
-At **Date 6** (**2019-05-30**), the patient undergoes another follow up visit supported by newly collected clinical evidence. The same clinical considerations observed at the previous follow up visit apply, and complete remission is confirmed.
+At **Date 6 (2019-05-30)**, the patient undergoes another follow-up visit supported by newly collected clinical evidence. Complete remission is confirmed again.
 
-In line with the modeling approach adopted throughout the cancer journey, **new records** of **ClinicalCancerProgression** (**ClinicalCancerProgression3**) and **FollowUp** (**FollowUp3**) are created to explicitly record the disease status and patient status at this specific time point, even though no change in outcome is observed. This ensures full longitudinal traceability of follow up assessments over time.
+As at the previous visit, new **ClinicalCancerProgression** (**ClinicalCancerProgression3**) and **FollowUp** (**FollowUp3**) records are created to capture the disease assessment and the patient's status at this specific time point.
 
-##### Longitudinal Traceability Across Follow up Visits
-
-At Dates 5 and 6, no modification of previously instantiated entities occurs. Instead, the model captures the confirmation of remission and patient status through the creation of new **ClinicalCancerProgression** and **FollowUp** records at each follow up visit.
-
-This approach reflects the principle that **clinical stability does not imply data immutability**: even when the disease status remains unchanged, each follow up visit represents a distinct clinical event that must be explicitly recorded. This ensures a faithful longitudinal representation of the cancer journey, enabling accurate reconstruction of events over time and supporting robust clinical interpretation and secondary use.
+Although the clinical outcome remains unchanged, these records document the assessment performed on 2019-05-30, preserving the chronological history of the patient's follow-up visits.
 
 ### Evidence + Follow-up Visit (Disease Evolution - Recurrence) and Second Treatment (Date 7 - 9)
 
-This step illustrates a **disease evolution event** occurring after a period of stable complete remission and the subsequent initiation of a new treatment strategy. It corresponds to the identification of a recurrence during follow up and to the decision to restart active therapy.
+This phase illustrates the identification of a disease recurrence after a period of complete remission and the initiation of a new treatment course.
 
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution4.svg %}
-    <figcaption><strong>Figure 4 Data evolution: Evidence + Follow-up Visit (Disease Evolution - Recurrence) + Second Treatment (Date 7 - 9)</strong></figcaption>
-</figure>
+    <figure>
+      {% include CancerDataEvolution4.svg %}
+      <figcaption><strong>Figure 4 Data evolution: Evidence + Follow-up Visit (Disease Evolution - Recurrence) + Second Treatment (Date 7 - 9)</strong></figcaption>
+    </figure>
   <p></p>
 </div>
 
 #### Date 7 – Evidence and Follow up Visit (Recurrence)
 
-At **Date 7** (**2019-08-31**), following one or more diagnostic tests, the patient undergoes a follow up visit during which clinicians identify a **recurrence of the disease**.
+At **Date 7 (2019-08-31)**, following diagnostic tests, the patient undergoes a follow-up visit during which a recurrence of the disease is identified.
 
-At this time point, a new **ClinicalCancerProgression** record (**ClinicalCancerProgression4**) is created to represent the updated disease status. In this example, the disease is assessed as:
-*	diseaseStatus = Recurrence,
-*	extentType = Loco regional,
-*	assertedDate = 2019-08-31.
+A new **ClinicalCancerProgression** record (**ClinicalCancerProgression4**) is created to represent this change in disease status. In this example, the disease is assessed as:
 
-The instantiation of a new ClinicalCancerProgression reflects a true **clinical change** with respect to previous assessments. This new record does not overwrite earlier progression records but coexists with them, explicitly marking a new phase in the cancer journey.
+- `diseaseStatus` = Recurrence
+- `extentType` = Loco-regional
+- `assertedDate` = 2019-08-31
 
-In parallel, a new **FollowUp** record (**FollowUp4**) is created to record the patient’s status at the same visit. At Date 7, the patient is:
-*	vitalStatus = Alive,
-*	evidenceOfDisease = Yes,
-*	date = 2019-08-31.
+This record is linked to **CancerConditionAtDiagnosis1**, preserving the association with the original cancer condition while documenting its evolution.
 
-Both the ClinicalCancerProgression (**ClinicalCancerProgression4**) and FollowUp (**FollowUp4**) records are linked to the previously instantiated **CancerConditionAtDiagnosis1** and **CancerPatient1**, ensuring continuity while clearly representing the transition from remission to active disease.
+In parallel, a new **FollowUp** record (**FollowUp4**) is created to capture the patient's status at the same visit:
+
+- `vitalStatus` = Alive
+- `evidenceOfDisease` = Yes
+- `date` = 2019-08-31
+
+The FollowUp record is linked to **CancerPatient1**, capturing the patient-level outcome alongside the assessment of disease recurrence.
 
 #### Date 8–9 – Second Treatment (Systemic Therapy)
 
-As a consequence of the documented recurrence, clinicians decide to initiate a new treatment course.
+Following the identification of the recurrence, clinicians decide to initiate a new treatment course.
 
-Between **Date 8** (**2019-09-10**) and **Date 9** (**2019-12-16**), the patient receives a **systemic treatment**. This treatment episode is represented by a **SystemicTreatment** record (**SystemicTreatment1**), capturing:
-*	treatment type (e.g. chemotherapy),
-*	treatment intent (Definitive),
-*	start date (2019-09-10),
-*	end date (2019-12-16).
+Between **Date 8 (2019-09-10)** and **Date 9 (2019-12-16)**, the patient receives systemic treatment. This treatment episode is represented by a **SystemicTreatment** record (**SystemicTreatment1**), capturing:
 
-The SystemicTreatment record is linked:
-*	to the **CancerPatient1** as subject,
-*	to the **CancerConditionAtDiagnosis1** as treatment target,
-*	and explicitly to the **ClinicalCancerProgression** record representing the recurrence (**ClinicalCancerProgression4**).
+- treatment type (e.g. chemotherapy);
+- treatment intent (Definitive);
+- start date (2019-09-10);
+- end date (2019-12-16).
 
-This explicit linkage makes clear that the treatment decision is driven by the newly identified disease recurrence and anchors the second treatment course to the specific clinical context in which it was initiated.
+The SystemicTreatment record is linked to:
 
-At the end of Date 9, the cancer journey includes a new disease evolution event and a corresponding new treatment episode, clearly delineating the transition from follow up to renewed active treatment following recurrence.
+- **CancerPatient1**, as the subject of the treatment;
+- **CancerConditionAtDiagnosis1**, as the treatment target;
+- **ClinicalCancerProgression4**, representing the recurrence that prompted the new treatment course.
+
+This explicit relationship links the treatment to the disease state in which it was initiated, preserving the clinical context of the second treatment episode.
 
 ### Evidence + Follow-up Visit (Partial Remission) (Date 10)
 
-This step illustrates the follow up visit performed after the completion of the second treatment course and represents the evaluation of the response to systemic therapy administered following disease recurrence.
+This phase illustrates the follow-up visit performed after the completion of the second treatment course, during which the response to systemic treatment and the current disease status are assessed.
 
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution5.svg %}
-    <figcaption><strong>Figure 5 Data evolution: Evidence + Follow-up Visit (Partial Remission) (Date 10)</strong></figcaption>
-</figure>
+    <figure>
+      {% include CancerDataEvolution5.svg %}
+      <figcaption><strong>Figure 5 Data evolution: Evidence + Follow-up Visit (Partial Remission) (Date 10)</strong></figcaption>
+    </figure>
   <p></p>
 </div>
 
 #### Date 10 – Evidence, Overall Treatment Response and Disease Status Assessment
 
-At **Date 10** (**2020-01-02**), after one or more diagnostic tests, the patient undergoes a follow up visit aimed at assessing the response to the systemic treatment initiated after the documented recurrence.
+At **Date 10 (2020-01-02)**, following diagnostic tests, the patient undergoes a follow-up visit to assess the outcome of the systemic treatment initiated after the documented recurrence.
 
-At this time point, clinicians first evaluate the response to the second treatment course. An **OverallCancerTreatmentResponse** record (**OverallCancerTreatmentResponse2**) is instantiated to capture this assessment. In this example, the overall treatment response is evaluated as:
-*	treatmentResponseType = Partial Remission,
-*	date = 2020-01-02.
+An **OverallCancerTreatmentResponse** record (**OverallCancerTreatmentResponse2**) is created to capture the response to this second treatment course. In this example, the overall treatment response is assessed as:
 
-The OverallCancerTreatmentResponse record (**OverallCancerTreatmentResponse2**) is linked to the **CancerConditionAtDiagnosis1** and explicitly refers to the previously recorded **ClinicalCancerProgression** record representing the recurrence (**ClinicalCancerProgression4**). This relationship makes clear that the response assessment is performed in relation to the disease state identified at the time of recurrence.
+- `treatmentResponseType` = Partial Remission
+- `date` = 2020-01-02
 
-Based on this treatment response assessment, clinicians subsequently update the disease status at the current visit. This is represented through the instantiation of a new **ClinicalCancerProgression** record (**ClinicalCancerProgression5**), which captures the disease status at Date 10. In this case:
-*	diseaseStatus = Partial Remission,
-*	extentType = Loco regional,
-*	assertedDate = 2020-01-02.
+The OverallCancerTreatmentResponse record is linked to **CancerConditionAtDiagnosis1** and explicitly refers to the previously recorded **ClinicalCancerProgression4**, representing the recurrence. This relationship associates the response assessment with the disease state documented before the second treatment course.
 
-As in previous steps, the new ClinicalCancerProgression record (**ClinicalCancerProgression5**) does not replace earlier progression records but coexists with them, explicitly documenting the evolution of the disease over time.
+The current disease status is also recorded through a new **ClinicalCancerProgression** record (**ClinicalCancerProgression5**). In this example, the disease is assessed as:
 
-In parallel, the patient’s status at the follow up visit is recorded through a new **FollowUp** record (**FollowUp5**). At Date 10, the patient is:
-*	vitalStatus = Alive,
-*	evidenceOfDisease = Yes,
-*	date = 2020-01-02.
+- `diseaseStatus` = Partial Remission
+- `extentType` = Loco-regional
+- `assertedDate` = 2020-01-02
 
-The FollowUp record is linked to the **CancerPatient1** and reflects the persistence of disease despite a partial response to treatment.
+This new record documents the disease status at Date 10 without replacing the previous progression records.
 
-At the end of Date 10, the cancer journey includes a newly documented treatment response assessment, an updated disease status reflecting partial remission, and a contemporaneous evaluation of patient status, setting the stage for subsequent follow up and possible further disease evolution.
+In parallel, a new **FollowUp** record (**FollowUp5**) is created and linked to **CancerPatient1** to capture the patient's status at this visit:
+
+- `vitalStatus` = Alive
+- `evidenceOfDisease` = Yes
+- `date` = 2020-01-02
+
+At the end of Date 10, three records capture complementary aspects of the assessment: the partial response to the second treatment course, the current disease status, and the patient's status. Together, they document the outcome of the treatment initiated following recurrence and provide the basis for subsequent follow-up.
 
 ### Evidence + Follow-up Visit (Progression) and Patient's Death (Date 11 - 12) 
 
-This final step illustrates the last phase of the cancer journey, characterised by further disease evolution and by the final patient outcome. It includes the documentation of disease progression observed during follow up and the subsequent recording of the patient’s death.
+This final phase illustrates further disease progression during follow-up and the subsequent recording of the patient's death.
 
-<div>
+<div style="text-align:center;">
   <p></p>
-<figure>
-    {% include CancerDataEvolution6.svg %}
-    <figcaption><strong>Figure 6 Data evolution: Evidence + Follow-up Visit (progression) and Patient's Death (Date 11 - 12) </strong></figcaption>
-</figure>
+    <figure>
+      {% include CancerDataEvolution6.svg %}
+      <figcaption><strong>Figure 6 Data evolution: Evidence + Follow-up Visit (progression) and Patient's Death (Date 11 - 12) </strong></figcaption>
+    </figure>
   <p></p>
 </div>
 
 #### Date 11 – Evidence and Follow up Visit (Disease Progression)
 
-At **Date 11** (**2020-04-15**), after one or more diagnostic tests, the patient undergoes a follow up visit during which clinicians evaluate a further evolution of the disease.
+At **Date 11 (2020-04-15)**, following diagnostic tests, the patient undergoes a follow-up visit during which further disease progression is identified.
 
-At this time point, a new **ClinicalCancerProgression** record (**ClinicalCancerProgression6**) is instantiated to capture the updated disease status. In this example, the disease is assessed as:
-*	diseaseStatus = Progression,
-*	extentType = Metastatic,
-*	assertedDate = 2020-04-15.
+A new **ClinicalCancerProgression** record (**ClinicalCancerProgression6**) is created to capture the updated disease status. In this example, the disease is assessed as:
 
-This new record represents a clear clinical change with respect to the previously documented partial remission and marks a further step in disease evolution. As in all previous steps, the progression is recorded through the creation of a new record rather than by updating existing ones, preserving the full history of disease assessments over time.
+- `diseaseStatus` = Progression
+- `extentType` = Metastatic
+- `assertedDate` = 2020-04-15
 
-In parallel, a new **FollowUp** record (**FollowUp6**) is created to record the patient’s status at the same follow up visit. At Date 11, the patient is:
-*	vitalStatus = Alive,
-*	evidenceOfDisease = Yes,
-*	date = 2020-04-15.
+This record is linked to **CancerConditionAtDiagnosis1**, documenting the further evolution of the original cancer condition.
 
-Both the ClinicalCancerProgression (**ClinicalCancerProgression6**) and FollowUp (**FollowUp6**) records are linked to the existing **CancerConditionAtDiagnosis1** and **CancerPatient1**, ensuring longitudinal consistency while documenting the worsening of disease status.
+In parallel, a new **FollowUp** record (**FollowUp6**) is created and linked to **CancerPatient1** to capture the patient's status at the same visit:
+
+- `vitalStatus` = Alive
+- `evidenceOfDisease` = Yes
+- `date` = 2020-04-15
 
 #### Date 12 – Patient’s Death
 
-At **Date 12** (**2020-06-28**), the patient dies. This event represents the conclusion of the cancer journey and is captured through the instantiation of a new **FollowUp** record (**FollowUp7**).
-At this time point, the patient status is recorded as:
-*	vitalStatus = Dead,
-*	deathDate = 2020 06 28,
-*	causeOfDeath = specified as available,
-*	date = 2020-06-28.
+At **Date 12 (2020-06-28)**, the patient's death is recorded through the creation of a new **FollowUp** record (**FollowUp7**). At this time point, the patient status is recorded as:
 
-No new disease progression record is created at this stage, as death represents a **patient-level outcome** rather than a further evolution of disease status. The explicit separation between disease progression and patient outcome allows the model to clearly distinguish clinical assessments from final outcomes.
+- `vitalStatus` = Dead
+- `deathDate` = 2020-06-28
+- `causeOfDeath` = specified if available
+- `date` = 2020-06-28
 
-With the recording of the patient’s death, the cancer journey formally concludes. All prior entities and records remain preserved, enabling a complete reconstruction of the longitudinal cancer history from diagnosis through disease evolution, treatments, follow up assessments, and final outcome.
+No new **ClinicalCancerProgression** record is created at this stage, as death represents a **patient-level outcome** rather than a further assessment of disease status. This distinction preserves the separation between the evolution of the cancer condition and the patient's final outcome.
+
+With the recording of the patient's death, the illustrated cancer journey concludes. All previously instantiated records remain preserved, allowing the longitudinal history to be reconstructed from diagnosis through disease assessments, treatments, follow-up visits, and final outcome.
