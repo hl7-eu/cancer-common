@@ -89,6 +89,20 @@ Mary eventually dies, marking the end of the illustrated cancer journey.
 
 This example highlights the iterative nature of cancer care, in which clinical evidence, assessments, and treatment decisions contribute to the ongoing evaluation of the disease and the patient's status.
 
+Figure 3 describes this example where steps, relevant dates, and information collected or updated are highlighted.
+
+<div style="overflow-x:auto; text-align:center;">
+  <p></p>
+  <figure>
+    <a href="journeyOverview.png" target="_blank">
+      <img src="journeyOverview.png" alt="Cancer Journey" style="height:45rem;">
+    </a>
+    <figcaption><strong>Figure 3: an example of a cancer patient journey [click to zoom]</strong></figcaption>
+  </figure>
+  <p></p>
+</div>
+<br/>
+
 For a detailed representation of how the corresponding information is captured and evolves throughout this example, see [Data Evolution](journey-data-evolution.html).
 
 The concrete representation of the example using the logical models is provided in the dedicated [Logical Model Example](journey-example.html) page.

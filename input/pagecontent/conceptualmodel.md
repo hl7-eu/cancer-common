@@ -45,7 +45,7 @@ The **CancerPatient** represents the subject of care.
 
 Cancer-related information in the model is organised around the individual **CancerConditions** affecting the patient.
 
-A patient may develop **one or more cancer conditions** over time, potentially at different stages of their life.
+A patient may be affected by **one or more cancer conditions** over time, potentially at different stages of their life.
 
 The patient is also associated with overall follow-up information, including the **Last Follow up**, which captures the most recent known clinical status.
 
@@ -180,10 +180,3 @@ These topics require dedicated scoping and discussion and will be addressed in f
 The conceptual model does not stand alone.
 
 Together with the Logical Model, it provides a shared semantic foundation for representing cancer-related information consistently across different contexts and use cases.
-
-Within this Implementation Guide:
-
-- a detailed definition of all concepts and attributes is provided in the [Glossary](glossary.html) page;
-- the [cancer patient journey](journey.html) page describes a reference cancer journey used to guide and validate the conceptual model;
-- the [example of model population](journey-data-evolution.html) page provides an illustrative example of how the conceptual and logical models can be instantiated over time;
-- the [Logical Model](logicalmodels.html) refines the concepts introduced here by defining entities, attributes, relationships, and cardinalities.
