@@ -57,7 +57,7 @@ It captures key diagnostic characteristics, such as body site, histology, grade,
 
 Each cancer condition:
 
-- is associated with one or two **CancerStages** (at least the Clinical Stage);
+- is usually associated with one or two **CancerStages** (at least the Clinical Stage);
 - may be treated by one or more **CancerTreatments**;
 - may evolve over time through **ClinicalCancerProgression**.
 
