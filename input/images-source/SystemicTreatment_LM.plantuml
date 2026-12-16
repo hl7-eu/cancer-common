@@ -11,14 +11,14 @@ class SystemicTreatment {
   startDate : dateTime [1..1]
   endDate : dateTime [0..1]
   ongoing : boolean [0..1]
-  setting : codeableConcept [0..1]
+  treatmentContext : codeableConcept [0..1]
 }
 
 note left of SystemicTreatment::intent
 Choice: Definitive | Palliative 
 end note
-note left of SystemicTreatment::setting
-Choice: Alone |  Preoperative/Neoadjuvant 
+note left of SystemicTreatment::treatmentContext
+Choice: Standalone |  Preoperative/Neoadjuvant 
 | Postoperative/Adjuvant | Concomitant
 end note
 @enduml

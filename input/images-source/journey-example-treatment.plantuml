@@ -8,7 +8,7 @@ class "SystemicTreatment1-Example" as SystemicTreatment1 [[StructureDefinition-S
   Type: Chemotherapy
   StartDate: 2019-09-10
   EndDate: 2019-12-16
-  Setting: Alone
+  TreatmentContext: Standalone
 }
 
 class "CancerConditionAtDiagnosis1-Example" as CancerConditionAtDiagnosis1 [[StructureDefinition-CancerConditionAtDiagnosis.html#example-1-cancer-condition-at-diagnosis]] {}
