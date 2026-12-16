@@ -4,7 +4,7 @@ The European Cancer Common Conceptual Model represents the foundational layer of
 
 The conceptual model establishes a **common semantic backbone** that can be consistently reused across different technical representations and standards. It defines *the core cancer concepts* and *how they relate to each other* throughout the cancer journey, independently of implementation and technology choices.
 
-The initial scope focuses on **adult patients with solid tumours** and considers **one cancer condition at a time** to limit modelling complexity and ensure feasibility in early iterations.
+The initial scope considers **one cancer condition at a time** to limit modelling complexity and ensure feasibility in early iterations.
 
 The [Logical Model](logicalmodels.html) further refines this conceptual backbone.
 
