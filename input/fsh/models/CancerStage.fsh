@@ -20,9 +20,12 @@ Characteristics: #can-be-target
 * classificationType 0..1 CodeableConcept "ClassificationType"
 * classificationType ^definition = "Staging classification system used when the staging system needs to be explicitly identified (e.g. TNM)."
 * classificationType ^comment = "For TNM, this element should be populated with 'TNM'. For single-value systems, it may be omitted when the system/measure is represented through stageComponent.code."
-* stage 1..* BackboneElement "StageValue"
+* stage 0..* BackboneElement "StageValue"
 * stage ^definition = "One or more staging values expressed as (code, value) pairs."
 * stage ^comment = "Most staging systems are represented by a single component. TNM is represented by three components, one for each of T, N, and M (codes 'T', 'N', 'M')."
+* stage
+  * insert ObligationActorAndCode("http://hl7.eu/fhir/cancer-common/ActorDefinition/adult-solid-tumour-data-creator", #SHALL:populate-if-known)  
+  * insert ObligationDocumentation("The Adult Solid Tumour Data Creator SHALL populate this element when a staging value is known.")
 * stage.code 1..1 CodeableConcept "Stage element code"
 * stage.code ^definition = "Identifies which staging element is being reported (e.g. T category, N category, M category, stage group)."
 * stage.code ^comment = "For single-value staging systems, this represents the staging system/measure being used (e.g. 'FIGO stage group'). For TNM, expected codes include 'T', 'N', and 'M'."
