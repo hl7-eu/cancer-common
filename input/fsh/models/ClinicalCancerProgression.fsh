@@ -15,9 +15,12 @@ Characteristics: #can-be-target
 * subject ^definition = "Reference to the patient (subject) affected by the cancer condition at first diagnosis to which this progression refers."
 * cancerConditionAtDiagnosisReference 1..1 CancerConditionAtDiagnosis "CancerConditionReference"
 * cancerConditionAtDiagnosisReference ^definition = "Reference to the original cancer condition at diagnosis to which this progression refers."
-* diseaseStatus 1..1 CodeableConcept "DiseaseStatus"
-* diseaseStatus ^definition = "Disease status at this time point (e.g. progression, stable disease, remission, recurrence)."
-* diseaseStatus ^comment = "Choice: Progression | Stable Disease | Partial Remission | Complete Remission | Recurrence"
+* diseaseStatus 0..1 CodeableConcept "DiseaseStatus"
+* diseaseStatus 
+  * ^definition = "Disease status at this time point (e.g. progression, stable disease, remission, recurrence)."
+  * ^comment = "Choice: Progression | Stable Disease | Partial Remission | Complete Remission | Recurrence"
+  * insert ObligationActorAndCode("http://hl7.eu/fhir/cancer-common/ActorDefinition/adult-solid-tumour-data-creator", #SHALL:populate-if-known)  
+  * insert ObligationDocumentation("The Adult Solid Tumour Data Creator SHALL populate for the adult solid-tumour scenario.")
 * tumourGradeSystem 0..1 CodeableConcept "TumourGradeSystem"
 * tumourGradeSystem ^definition = "Classification system used to define tumour grade, describing how abnormal tumour cells and tissue appear under microscopic examination (e.g. Gleason for prostate cancer, FNCLCC for soft tissue sarcomas). The grading system provides an indication of the biological aggressiveness of the tumour."
 * tumourGradeValue 0..1 string "TumourGradeValue"
