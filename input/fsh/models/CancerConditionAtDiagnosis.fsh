@@ -15,9 +15,12 @@ Characteristics: #can-be-target
 * histologyBehaviour 0..1 CodeableConcept "HistologyBehaviour"
 * histologyBehaviour ^definition = "Histology and behaviour of the neoplasm at first diagnosis. Histology describes the tumour cell type (morphology), while behaviour indicates whether the tumour is malignant, benign, carcinoma in situ, or of uncertain/borderline malignancy. This information may be unavailable during early diagnostic workup (e.g., before biopsy results are final) but is expected to be present once the diagnostic workup is completed."
 * histologyBehaviour ^comment = "WG recommends ICD03, the WG will monitor possible next versions. This attribute becomes mandatory once the cancer has been diagnosed; however, during the diagnostic workup it may still be absent, as the biopsy resulting from the surgery may not yet be available."
-* bodySite 1..1 CodeableConcept "BodySite"
-* bodySite ^definition = "Primary anatomical site where the cancer condition was first detected."
-* bodySite ^comment = "WG recommends ICD03, the WG will monitor possible next versions. It is required to choose the most specific code available, meaning the most detailed code in the hierarchical terminology that precisely identifies the body site."
+* bodySite 0..1 CodeableConcept "BodySite"
+* bodySite
+  * ^definition = "Primary anatomical site where the cancer condition was first detected."
+  * ^comment = "WG recommends ICD03, the WG will monitor possible next versions. It is required to choose the most specific code available, meaning the most detailed code in the hierarchical terminology that precisely identifies the body site."
+  * insert ObligationActorAndCode("http://hl7.eu/fhir/cancer-common/ActorDefinition/adult-solid-tumour-data-creator", #SHALL:populate-if-known)  
+  * insert ObligationDocumentation("The Adult Solid Tumour Data Creator SHALL populate this element when applicable to the type of condition reported.")
 * tumourGradeSystem 0..1 CodeableConcept "TumourGradeSystem"
 * tumourGradeSystem ^definition = "Classification system used to define tumour grade, describing how abnormal tumour cells and tissue appear under microscopic examination (e.g. Gleason for prostate cancer, FNCLCC for soft tissue sarcomas). The grading system provides an indication of the biological aggressiveness of the tumour."
 * tumourGradeSystem ^comment = "It represents the classification system used to define the tumour grade, such as Gleason (a grading system for prostate cancer) or FNCLCC (a grading system for soft tissue sarcomas)."
