@@ -12,6 +12,6 @@ The following example illustrates a Radiotherapy record.
 | `startDate` | 2018-09-10 | `dateTime` |
 | `endDate` | 2018-10-12 | `dateTime` |
 | `bodySite` | Lower lobe, lung (ICD-O-3: `C34.3`) | `CodeableConcept` |
-| `setting` | Postoperative/Adjuvant (text) | `CodeableConcept` |
+| `treatmentContext` | Postoperative/Adjuvant (text) | `CodeableConcept` |
 
 The optional element `clinicalCancerProgressionReference` is not populated in this example.

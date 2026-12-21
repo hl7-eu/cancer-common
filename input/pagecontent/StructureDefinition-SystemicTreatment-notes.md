@@ -14,4 +14,4 @@ The following example illustrates a Systemic Treatment record.
 | `startDate` | 2019-09-10 | `dateTime` |
 | `endDate` | 2019-12-16 | `dateTime` |
 | `ongoing` | false | `boolean` |
-| `setting` | Alone (text) | `CodeableConcept` |
+| `treatmentContext` | Standalone (text) | `CodeableConcept` |

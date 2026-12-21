@@ -213,9 +213,9 @@
                 </li>
                 <li>can have:
                   <ul>
-                    <li>A <strong>Setting</strong>: indicates the strategic timing of the <em>CancerTreatments</em>. It can be:
+                    <li>A <strong>TreatmentContext</strong>: indicates the strategic timing of the <em>CancerTreatments</em>. It can be:
                       <ul>
-                        <li><strong>Alone</strong>: if it is used as the <strong>primary treatment</strong>, without any type of other <em>CancerTreatments</em>.</li>
+                        <li><strong>Standalone</strong>: if it is used as the <strong>primary treatment</strong>, without any type of other <em>CancerTreatments</em>.</li>
                         <li><strong>Preoperative/Neoadjuvant</strong>: if is administered <strong>before</strong> <em>Surgery</em> or <em>SystemicTreatment</em>.</li>
                         <li><strong>PostOperative/Adjuvant</strong>: if is delivered <strong>after the primary treatment</strong> (usually <em>Surgery</em> or <em>SystemicTreatment</em>).</li>
                         <li><strong>Concomitant</strong>: if is administered <strong>simultaneously</strong> with another <em>CancerTreatment</em>.</li>
@@ -238,9 +238,9 @@
                 </li>
                 <li>can have:
                   <ul>
-                    <li>A <strong>Setting</strong>: indicates the strategic timing of the <em>CancerTreatments</em>. It can be:
+                    <li>A <strong>TreatmentContext</strong>: indicates the strategic timing of the <em>CancerTreatments</em>. It can be:
                       <ul>
-                        <li><strong>Alone</strong>: if it is used as the <strong>primary treatment</strong>, without any type of other <em>CancerTreatments</em>.</li>
+                        <li><strong>Standalone</strong>: if it is used as the <strong>primary treatment</strong>, without any type of other <em>CancerTreatments</em>.</li>
                         <li><strong>Preoperative/Neoadjuvant</strong>: if is administered <strong>before</strong> <em>Surgery</em> or <em>SystemicTreatment</em>.</li>
                         <li><strong>PostOperative/Adjuvant</strong>: if is delivered <strong>after the primary treatment</strong> (usually <em>Surgery</em> or <em>SystemicTreatment</em>).</li>
                         <li><strong>Concomitant</strong>: if is administered <strong>simultaneously</strong> with another <em>CancerTreatment</em>.</li>

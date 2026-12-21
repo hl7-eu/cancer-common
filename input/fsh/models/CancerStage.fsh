@@ -2,7 +2,7 @@ Logical: CancerStage
 Id: CancerStage
 Title: "CancerStage"
 Description: """
-Logical model representing the cancer stage at the time of first diagnosis. The stage may be clinical or pathological: the clinical stage is derived from imaging evidence, while the pathological stage, when available, is derived from surgical evidence. Derived from [Cancer_Common_Logical_Model_20261123.xlsx](https://github.com/hl7-eu/cancer-common/raw/refs/heads/master/_sources/Cancer_Common_Logical_Model_20261123.xlsx) (sheet CancerStage).
+Logical model representing the cancer stage at the time of first diagnosis. The stage may be clinical or pathological: the clinical stage is usually derived from imaging evidence, while the pathological stage, when available, is derived from surgical evidence (see e.g. https://www.cancer.org/cancer/diagnosis-staging/staging.html). Derived from [Cancer_Common_Logical_Model_20261123.xlsx](https://github.com/hl7-eu/cancer-common/raw/refs/heads/master/_sources/Cancer_Common_Logical_Model_20261123.xlsx) (sheet CancerStage).
 
 For guidance on how this logical model maps to HL7 FHIR and OMOP, refer to the [FHIR Model Map](fhirmap-cancerstage.html)
 and [OMOP Model Map](omopmap-cancerstage.html) pages.
@@ -20,9 +20,12 @@ Characteristics: #can-be-target
 * classificationType 0..1 CodeableConcept "ClassificationType"
 * classificationType ^definition = "Staging classification system used when the staging system needs to be explicitly identified (e.g. TNM)."
 * classificationType ^comment = "For TNM, this element should be populated with 'TNM'. For single-value systems, it may be omitted when the system/measure is represented through stageComponent.code."
-* stage 1..* BackboneElement "StageValue"
+* stage 0..* BackboneElement "StageValue"
 * stage ^definition = "One or more staging values expressed as (code, value) pairs."
 * stage ^comment = "Most staging systems are represented by a single component. TNM is represented by three components, one for each of T, N, and M (codes 'T', 'N', 'M')."
+* stage
+  * insert ObligationActorAndCode("http://hl7.eu/fhir/cancer-common/ActorDefinition/adult-solid-tumour-data-creator", #SHALL:populate-if-known)  
+  * insert ObligationDocumentation("The Adult Solid Tumour Data Creator SHALL populate this element when a staging value is known.")
 * stage.code 1..1 CodeableConcept "Stage element code"
 * stage.code ^definition = "Identifies which staging element is being reported (e.g. T category, N category, M category, stage group)."
 * stage.code ^comment = "For single-value staging systems, this represents the staging system/measure being used (e.g. 'FIGO stage group'). For TNM, expected codes include 'T', 'N', and 'M'."
@@ -39,12 +42,12 @@ Characteristics: #can-be-target
 
 Invariant: cs-ev-e1
 Description: "If type is Clinical, surgery evidence must not be provided."
-Severity: #error
+Severity: #warning
 //Imaging type is not known
 //Expression: "type.text = 'Clinical' implies evidenceReference.resolve(Surgery).ofType().empty()"
 Invariant: cs-ev-e2
 Description: "If type is Pathological, imaging evidence must not be provided."
-Severity: #error
+Severity: #warning
 //Surgery type is not known
 //Expression: "type.text = 'Pathological' implies evidenceReference.resolve().ofType(Imaging).empty()"
 Invariant: cs-tnm-1

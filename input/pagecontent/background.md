@@ -38,11 +38,11 @@ OMOP is widely adopted for research and secondary use of data, while HL7 FHIR is
 
 ECCDM addresses this need by defining a shared **conceptual** and **logical backbone** that provides a common foundation for representing cancer data in both **HL7 FHIR** and **OMOP** and, as a consequence, facilitates alignment and **mapping** between the two standards.
 
-The initial phase of ECCDM focuses on defining a typical cancer journey, guided by extensive discussions with clinicians during initiatives such as IDEA4RC.
+The initial phase of ECCDM focuses on defining a typical cancer journey, guided by extensive discussions with clinicians during initiatives such as IDEA4RC. 
 
-To limit complexity, the first iteration of the model focuses on **adult patients** with **solid tumours**, covering key phases such as diagnosis, disease progression, treatments, response evaluation, and follow-up including outcomes.
+Adult patients with solid tumours were used as the initial development and validation context to provide a pragmatic starting point and limit complexity. This does not represent a design constraint of the model, which is intended to support broader cancer types and patient populations. 
 
-This scope is intentionally limited and incremental, with the expectation that the model will be extended over time based on experience and emerging requirements from European and national initiatives addressing specific cancer domains.
+The model covers key phases such as diagnosis, disease progression, treatments, response evaluation, and follow-up including outcomes.
 
 Finally, ECCDM is informed by existing international specifications, such as the **HL7 US mCODE Implementation Guide**, which provides valuable implementation experience in oncology.
 

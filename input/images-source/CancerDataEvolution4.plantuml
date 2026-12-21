@@ -56,7 +56,7 @@ package "Date 8 (2019-09-10) - Date 9 (2019-12-16)\n Cancer Treatment 2" {
     
     class SystemicTreatment1 {
       intent = Definitive
-      settings = Alone
+      treatmentContext = Standalone
       type
       ongoning = Null
       startDate = 2019-09-10   'Date 8

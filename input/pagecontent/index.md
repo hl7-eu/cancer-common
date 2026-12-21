@@ -2,6 +2,8 @@
 
 The **HL7 Europe Cancer Common Data Model (ECCDM)** aims to provide a minimal, shared, and extensible representation of cancer-related information across different contexts and use cases.
 
+The scope of the initiative is to define a model that is agnostic to cancer type and independent from specific technical standards, providing a common conceptual and logical backbone that can be adopted across different implementations with an initial focus on solid tumors, which represent the majority of cancers.
+
 It establishes a common conceptual and logical foundation that can support both primary data exchange and secondary use of cancer data.
 
 For further details on the initiative's objectives, principles, and intended use, see the [Scope](scope.html) page.

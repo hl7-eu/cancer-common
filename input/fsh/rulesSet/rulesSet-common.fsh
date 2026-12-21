@@ -84,3 +84,5 @@ RuleSet: ObligationActorAndCode(actor, code)
 RuleSet: ObligationElement(element)
 // Used for profile level obligations. Insert after obligation code and actor
 * ^extension[$obligation][=].extension[elementId].valueString = {element}
+RuleSet: ObligationDocumentation(documentation)
+* ^extension[$obligation][=].extension[documentation].valueMarkdown = {documentation}

@@ -31,9 +31,9 @@ Characteristics: #can-be-target
 * ongoing 0..1 boolean "Ongoing"
 * ongoing ^definition = "Indicates that the treatment is ongoing when EndDate is not available."
 * ongoing ^comment = "If the EndDate is not provided because it is ongoing, it must be indicates as True."
-* setting 0..1 CodeableConcept "Setting"
-* setting ^definition = "Strategic timing/setting of systemic treatment (e.g. neoadjuvant, adjuvant, concomitant, alone)."
-* setting ^comment = "Choice: Alone |  Preoperative/Neoadjuvant | Postoperative/Adjuvant | Concomitant"
+* treatmentContext 0..1 CodeableConcept "TreatmentContext"
+* treatmentContext ^definition = "Systemic treatment relationship to other treatment."
+* treatmentContext ^comment = "Choice: Standalone |  Preoperative/Neoadjuvant | Postoperative/Adjuvant | Concomitant"
 
 Invariant: st-1
 Description: "If ongoing is true, endDate must not be present; if endDate is not present, ongoing must be true."

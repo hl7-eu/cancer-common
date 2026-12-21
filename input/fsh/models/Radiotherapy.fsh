@@ -27,9 +27,9 @@ Characteristics: #can-be-target
 * endDate ^comment = "It might not be available while the radiotherapy is still ongoing; however, an end date must eventually be recorded, which in the most extreme case will coincide with the patient's date of death."
 * bodySite 1..* CodeableConcept "BodySite"
 * bodySite ^definition = "Anatomical site(s) targeted by radiotherapy."
-* setting 0..1 CodeableConcept "Setting"
-* setting ^definition = "Strategic timing/setting of radiotherapy (e.g. neoadjuvant, adjuvant, concomitant, alone)."
-* setting ^comment = "Choice: Alone |  Preoperative/Neoadjuvant | Postoperative/Adjuvant | Concomitant"
+* treatmentContext 0..1 CodeableConcept "TreatmentContext"
+* treatmentContext ^definition = "Radiotherapy relationship to other treatment."
+* treatmentContext ^comment = "Choice: Standalone |  Preoperative/Neoadjuvant | Postoperative/Adjuvant | Concomitant"
 
 
 Invariant: rt-1

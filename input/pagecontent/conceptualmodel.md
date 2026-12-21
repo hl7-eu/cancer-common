@@ -4,13 +4,13 @@ The European Cancer Common Conceptual Model represents the foundational layer of
 
 The conceptual model establishes a **common semantic backbone** that can be consistently reused across different technical representations and standards. It defines *the core cancer concepts* and *how they relate to each other* throughout the cancer journey, independently of implementation and technology choices.
 
-The initial scope focuses on **adult patients with solid tumours** and considers **one cancer condition at a time** to limit modelling complexity and ensure feasibility in early iterations.
+The initial scope considers **one cancer condition at a time** to limit modelling complexity and ensure feasibility in early iterations.
 
 The [Logical Model](logicalmodels.html) further refines this conceptual backbone.
 
 ### Overview
 
-The European Cancer Common Conceptual Model describes how a **Cancer Patient** is affected by one or more **Cancer Conditions**, and how each condition is characterised at diagnosis, staged, treated, evaluated, and monitored over time.
+The European Cancer Common Conceptual Model represents the cancer journey of a Cancer Patient who may be affected by one or more Cancer Conditions over time. The model is organised around each individual Cancer Condition, which is characterised at diagnosis, staged, treated, evaluated, and followed as it evolves over time.
 
 The model captures the main elements of a typical cancer journey:
 *	the patient as the subject of care;
@@ -57,7 +57,7 @@ It captures key diagnostic characteristics, such as body site, histology, grade,
 
 Each cancer condition:
 
-- is associated with one or two **CancerStages** (at least the Clinical Stage);
+- is usually associated with one or two **CancerStages** (at least the Clinical Stage);
 - may be treated by one or more **CancerTreatments**;
 - may evolve over time through **ClinicalCancerProgression**.
 
